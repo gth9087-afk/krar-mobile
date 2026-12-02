@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستشار الموبايل الذكي - كرار حاتم عبد</title>
+
+    <!-- إعدادات التثبيت كتطبيق على الهاتف (Android & iOS PWA) -->
+    <meta name="application-name" content="مستشار الموبايل - كرار حاتم عبد">
+    <meta name="apple-mobile-web-app-title" content="مستشار الموبايل - كرار حاتم عبد">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#4f46e5">
+
+    <!-- أيقونة التطبيق المدمجة (Data URI SVG) لضمان العمل بدون أخطاء 404 على أي استضافة -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23g)'/%3E%3Crect x='145' y='75' width='222' height='362' rx='36' fill='none' stroke='white' stroke-width='26'/%3E%3Ccircle cx='256' cy='385' r='16' fill='white'/%3E%3Ctext x='256' y='265' font-family='Arial, sans-serif' font-size='135' font-weight='bold' fill='white' text-anchor='middle'%3E%D9%83%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23g)'/%3E%3Crect x='145' y='75' width='222' height='362' rx='36' fill='none' stroke='white' stroke-width='26'/%3E%3Ccircle cx='256' cy='385' r='16' fill='white'/%3E%3Ctext x='256' y='265' font-family='Arial, sans-serif' font-size='135' font-weight='bold' fill='white' text-anchor='middle'%3E%D9%83%3C/text%3E%3C/svg%3E">
+
+    <!-- خطوط Cairo و Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- أيقونات Phosphor -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        accent: {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.08); }
+        ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.5); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.85); }
+        .glass-card {
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+
+    <!-- إشعار علوي عند فتح رابط تحديث مشترك (#market=...) -->
+    <div id="shared-link-banner" class="hidden bg-gradient-to-l from-emerald-600 via-teal-600 to-brand-600 text-white px-4 py-2.5 text-xs sm:text-sm font-bold shadow-md">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <i class="ph-fill ph-check-circle text-lg shrink-0 text-amber-300"></i>
+                <span id="shared-banner-text">تم تحميل أحدث أسعار السوق والأجهزة المضافة من رابط كرار حاتم عبد بنجاح</span>
+            </div>
+            <button onclick="document.getElementById('shared-link-banner').classList.add('hidden')" class="p-1 rounded-lg hover:bg-white/20 shrink-0">
+                <i class="ph-bold ph-x"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-900/85 glass-card">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-2.5 sm:py-3.5 gap-2">
+                <!-- الشعار واسم المطور -->
+                <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="switchTab('advisor')">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-brand-600 to-accent-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/30 shrink-0">
+                        <i class="ph-fill ph-device-mobile-camera text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-sm sm:text-xl font-black bg-gradient-to-l from-brand-500 to-accent-400 bg-clip-text text-transparent leading-tight">
+                            مستشار الموبايل الذكي
+                        </h1>
+                        <div class="inline-flex items-center gap-1 mt-0.5 px-2 py-0.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-300 text-[10px] sm:text-xs font-extrabold">
+                            <i class="ph-fill ph-user-circle text-brand-500"></i>
+                            <span>إعداد وتطوير: كرار حاتم عبد</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم السريعة (العملة، إدارة السوق، مشاركة الرابط، الوضع الليلي) -->
+                <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+                    <!-- تبديل العملة: الدولار / الدينار العراقي -->
+                    <button onclick="toggleCurrency()" id="currency-toggle-btn" title="تبديل العملة بين الدولار والدينار العراقي" class="px-2.5 sm:px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-extrabold flex items-center gap-1.5 transition-all">
+                        <i class="ph-bold ph-currency-circle-dollar text-base text-emerald-500"></i>
+                        <span id="currency-label">الدولار ($)</span>
+                    </button>
+
+                    <!-- زر إدارة السوق والأسعار -->
+                    <button onclick="openMarketModal()" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-extrabold flex items-center gap-1.5 transition-all">
+                        <i class="ph-bold ph-storefront text-base text-amber-500"></i>
+                        <span class="hidden sm:inline">إدارة السوق والأسعار</span>
+                        <span class="sm:hidden">الأسعار</span>
+                    </button>
+
+                    <!-- زر مشاركة رابط التحديث الفوري -->
+                    <button onclick="shareUpdatedLink()" class="px-2.5 sm:px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-md shadow-brand-500/25 transition-all">
+                        <i class="ph-bold ph-share-network text-base"></i>
+                        <span class="hidden md:inline">مشاركة رابط التحديث</span>
+                        <span class="md:hidden">مشاركة</span>
+                    </button>
+
+                    <!-- زر تبديل الوضع الليلي/النهاري -->
+                    <button onclick="toggleTheme()" aria-label="تبديل المظهر" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all border border-slate-200 dark:border-slate-700">
+                        <i id="theme-icon" class="ph-fill ph-sun text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط التنقل الرئيسي (5 تبويبات) -->
+            <nav class="flex items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar">
+                <button onclick="switchTab('advisor')" id="nav-advisor" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-brand-600 text-white shadow-sm">
+                    <i class="ph-bold ph-magic-wand text-base"></i>
+                    <span>المستشار الذكي</span>
+                </button>
+                <button onclick="switchTab('catalog')" id="nav-catalog" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                    <i class="ph-bold ph-squares-four text-base"></i>
+                    <span>جميع الأجهزة والأسعار</span>
+                </button>
+                <button onclick="switchTab('compare')" id="nav-compare" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                    <i class="ph-bold ph-scales text-base"></i>
+                    <span>مقارنة بين جهازين</span>
+                </button>
+                <button onclick="switchTab('timing')" id="nav-timing" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                    <i class="ph-bold ph-hourglass-high text-base text-amber-500"></i>
+                    <span>أشتري هسه لو أنتظر 2027؟</span>
+                </button>
+                <button onclick="switchTab('guide')" id="nav-guide" class="nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                    <i class="ph-bold ph-book-open-text text-base"></i>
+                    <span>افهم المواصفات ببساطة</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ========================================================== -->
+        <!-- التبويب 1: المستشار الذكي (Smart Advisor)                  -->
+        <!-- ========================================================== -->
+        <section id="tab-advisor" class="tab-section animate-fade-in">
+            <!-- مقدمة وشريط سعر الصرف الحالي -->
+            <div class="text-center max-w-3xl mx-auto mb-7">
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 mb-3">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20">
+                        <i class="ph-fill ph-sparkle"></i>
+                        محدّث بأحدث أجهزة 2025 و 2026
+                    </span>
+                    <button onclick="openMarketModal()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 hover:bg-emerald-500/20 transition-all">
+                        <i class="ph-fill ph-coins"></i>
+                        <span id="header-rate-badge">سعر الصرف: 100$ = 150,000 د.ع</span>
+                    </button>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-black mb-2.5 leading-tight">
+                    اختار مواصفاتك، والمستشار يرشحلك <span class="text-brand-500">أفضل موبايل يناسبك!</span>
+                </h2>
+                <p class="text-xs sm:text-base text-slate-600 dark:text-slate-400">
+                    حدد استخدامك الأساسي، ميزانيتك، والأولويات المهمة عندك حتى نرتبلك أحدث أجهزة السوق حسب نسبة التطابق والسعر الفعلي.
+                </p>
+            </div>
+
+            <!-- لوحة خيارات المستشار -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-4 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-none mb-7">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+                    <!-- العمود الأيمن -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <!-- 1. نوع الاستخدام -->
+                        <div>
+                            <label class="flex items-center gap-2 text-sm sm:text-base font-extrabold mb-3">
+                                <span class="w-6 h-6 rounded-lg bg-brand-600 text-white text-xs flex items-center justify-center font-black">1</span>
+                                شنو نوع استخدامك الأساسي للموبايل؟
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="usage-options">
+                                <button type="button" onclick="selectUsage('all')" data-val="all" class="usage-btn p-3 rounded-2xl border-2 border-brand-500 bg-brand-500/10 text-right transition-all flex items-start gap-3">
+                                    <i class="ph-fill ph-circles-four text-2xl text-brand-500 mt-0.5"></i>
+                                    <div>
+                                        <div class="font-bold text-sm">استخدام شامل ومتوازن</div>
+                                        <div class="text-[11px] text-slate-500 dark:text-slate-400">أريد جهاز ممتاز بكل الجوانب</div>
+                                    </div>
+                                </button>
+                                <button type="button" onclick="selectUsage('gaming')" data-val="gaming" class="usage-btn p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-brand-400 text-right transition-all flex items-start gap-3">
+                                    <i class="ph-fill ph-game-controller text-2xl text-rose-500 mt-0.5"></i>
+                                    <div>
+                                        <div class="font-bold text-sm">ألعاب ثقيلة (ببجي 120 فريم)</div>
+                                        <div class="text-[11px] text-slate-500 dark:text-slate-400">أقوى معالج وتبريد بدون لاك</div>
+                                    </div>
+                                </button>
+                                <button type="button" onclick="selectUsage('everyday')" data-val="everyday" class="usage-btn p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-brand-400 text-right transition-all flex items-start gap-3">
+                                    <i class="ph-fill ph-battery-charging text-2xl text-emerald-500 mt-0.5"></i>
+                                    <div>
+                                        <div class="font-bold text-sm">استخدام يومي وبطارية</div>
+                                        <div class="text-[11px] text-slate-500 dark:text-slate-400">سوشيال ميديا وشحن يدوم طويلاً</div>
+                                    </div>
+                                </button>
+                                <button type="button" onclick="selectUsage('camera')" data-val="camera" class="usage-btn p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-brand-400 text-right transition-all flex items-start gap-3">
+                                    <i class="ph-fill ph-camera text-2xl text-amber-500 mt-0.5"></i>
+                                    <div>
+                                        <div class="font-bold text-sm">تصوير وصناعة محتوى</div>
+                                        <div class="text-[11px] text-slate-500 dark:text-slate-400">كاميرات احترافية وفيديو ثابت</div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 2. الفئة السعرية -->
+                        <div>
+                            <label class="flex items-center gap-2 text-sm sm:text-base font-extrabold mb-3">
+                                <span class="w-6 h-6 rounded-lg bg-brand-600 text-white text-xs flex items-center justify-center font-black">2</span>
+                                شكد ميزانيتك التقريبية؟
+                            </label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="budget-options">
+                                <button type="button" onclick="selectBudget('all')" data-val="all" class="budget-btn p-2.5 rounded-2xl border-2 border-brand-500 bg-brand-500/10 text-center transition-all">
+                                    <div class="font-bold text-xs sm:text-sm">كل الأسعار</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">عرض الجميع</div>
+                                </button>
+                                <button type="button" onclick="selectBudget('economy')" data-val="economy" class="budget-btn p-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-brand-400 text-center transition-all">
+                                    <div class="font-bold text-xs sm:text-sm">اقتصادية</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">أقل من 250$</div>
+                                </button>
+                                <button type="button" onclick="selectBudget('mid')" data-val="mid" class="budget-btn p-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-brand-400 text-center transition-all">
+                                    <div class="font-bold text-xs sm:text-sm">متوسطة</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">250$ - 460$</div>
+                                </button>
+                                <button type="button" onclick="selectBudget('upper_mid')" data-val="upper_mid" class="budget-btn p-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-brand-400 text-center transition-all">
+                                    <div class="font-bold text-xs sm:text-sm">فوق المتوسطة</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">460$ - 780$</div>
+                                </button>
+                                <button type="button" onclick="selectBudget('flagship')" data-val="flagship" class="budget-btn p-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-brand-400 text-center transition-all col-span-2 sm:col-span-2">
+                                    <div class="font-bold text-xs sm:text-sm">فئة رائدة (فلاكشيب)</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">أكثر من 780$</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- العمود الأيسر -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <!-- 3. الأولويات -->
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <label class="flex items-center gap-2 text-sm sm:text-base font-extrabold">
+                                    <span class="w-6 h-6 rounded-lg bg-brand-600 text-white text-xs flex items-center justify-center font-black">3</span>
+                                    أهم المواصفات اللي تركز عليها؟
+                                </label>
+                                <span class="text-[11px] text-brand-500 font-bold">(تقدر تختار أكثر من وحدة)</span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="priority-options">
+                                <button type="button" onclick="togglePriority('processor')" data-val="processor" class="prio-btn p-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-brand-400 flex flex-col items-center justify-center gap-1 text-center transition-all">
+                                    <i class="ph-duotone ph-cpu text-2xl text-indigo-500"></i>
+                                    <span class="font-bold text-xs">معالج قوي</span>
+                                </button>
+                                <button type="button" onclick="togglePriority('battery')" data-val="battery" class="prio-btn p-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-brand-400 flex flex-col items-center justify-center gap-1 text-center transition-all">
+                                    <i class="ph-duotone ph-battery-charging text-2xl text-emerald-500"></i>
+                                    <span class="font-bold text-xs">بطارية عملاقة</span>
+                                </button>
+                                <button type="button" onclick="togglePriority('charging')" data-val="charging" class="prio-btn p-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-brand-400 flex flex-col items-center justify-center gap-1 text-center transition-all">
+                                    <i class="ph-duotone ph-lightning text-2xl text-amber-500"></i>
+                                    <span class="font-bold text-xs">شحن سريع</span>
+                                </button>
+                                <button type="button" onclick="togglePriority('screen')" data-val="screen" class="prio-btn p-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-brand-400 flex flex-col items-center justify-center gap-1 text-center transition-all">
+                                    <i class="ph-duotone ph-device-mobile text-2xl text-cyan-500"></i>
+                                    <span class="font-bold text-xs">شاشة ممتازة</span>
+                                </button>
+                                <button type="button" onclick="togglePriority('camera')" data-val="camera" class="prio-btn p-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-brand-400 flex flex-col items-center justify-center gap-1 text-center transition-all">
+                                    <i class="ph-duotone ph-aperture text-2xl text-rose-500"></i>
+                                    <span class="font-bold text-xs">كاميرا احترافية</span>
+                                </button>
+                                <button type="button" onclick="togglePriority('durability')" data-val="durability" class="prio-btn p-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-brand-400 flex flex-col items-center justify-center gap-1 text-center transition-all">
+                                    <i class="ph-duotone ph-shield-check text-2xl text-purple-500"></i>
+                                    <span class="font-bold text-xs">متانة ومقاومة</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 4. سنة الإصدار والشركة -->
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                            <div class="sm:col-span-5">
+                                <label class="flex items-center gap-2 text-xs sm:text-sm font-extrabold mb-2">
+                                    <span class="w-5 h-5 rounded-md bg-brand-600 text-white text-[11px] flex items-center justify-center font-black">4</span>
+                                    سنة الإصدار
+                                </label>
+                                <div class="grid grid-cols-3 gap-1.5" id="year-options">
+                                    <button type="button" onclick="selectYear('all')" data-val="all" class="year-btn py-2 px-1.5 rounded-xl text-xs font-bold border-2 border-brand-500 bg-brand-500/10 text-brand-600 dark:text-brand-300 transition-all">الكل</button>
+                                    <button type="button" onclick="selectYear(2026)" data-val="2026" class="year-btn py-2 px-1.5 rounded-xl text-xs font-bold border-2 border-slate-200 dark:border-slate-800 hover:border-brand-400 transition-all">2026 🔥</button>
+                                    <button type="button" onclick="selectYear(2025)" data-val="2025" class="year-btn py-2 px-1.5 rounded-xl text-xs font-bold border-2 border-slate-200 dark:border-slate-800 hover:border-brand-400 transition-all">2025</button>
+                                </div>
+                            </div>
+                            <div class="sm:col-span-7">
+                                <label class="flex items-center gap-2 text-xs sm:text-sm font-extrabold mb-2">
+                                    <span class="w-5 h-5 rounded-md bg-brand-600 text-white text-[11px] flex items-center justify-center font-black">5</span>
+                                    الشركة المفضلة
+                                </label>
+                                <select id="advisor-brand-select" onchange="selectBrand(this.value)" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold focus:outline-none focus:border-brand-500">
+                                    <option value="all">كل الشركات (الأفضل أياً كان)</option>
+                                    <option value="Samsung">سامسونج (Samsung)</option>
+                                    <option value="Apple">آيفون (Apple)</option>
+                                    <option value="Xiaomi">شاومي / بوكو (Xiaomi / POCO)</option>
+                                    <option value="Honor">هونر (Honor)</option>
+                                    <option value="Realme">ريلمي (Realme)</option>
+                                    <option value="RedMagic">ريد ماجيك (RedMagic)</option>
+                                    <option value="Other">شركات أخرى / مضافة</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- شريط الحالة وإعادة الضبط -->
+                        <div class="pt-2 flex items-center justify-between border-t border-slate-200 dark:border-slate-800">
+                            <span id="results-counter" class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300"></span>
+                            <button type="button" onclick="resetAdvisor()" class="text-xs font-bold text-rose-500 hover:text-rose-600 flex items-center gap-1 px-2.5 py-1.5 rounded-xl hover:bg-rose-500/10 transition-all">
+                                <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                                إعادة ضبط
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صندوق نصيحة التوقيت الذكية (نهاية 2026 vs انتظار 2027) -->
+            <div id="smart-timing-banner" class="mb-7 rounded-3xl p-4 sm:p-5 bg-gradient-to-l from-amber-500/15 via-brand-500/10 to-transparent border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"></div>
+
+            <!-- شبكة النتائج المرشحة -->
+            <div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <h3 class="text-lg sm:text-2xl font-black flex items-center gap-2">
+                        <i class="ph-fill ph-trophy text-amber-500"></i>
+                        <span>أفضل الهواتف المرشحة لاحتياجاتك</span>
+                    </h3>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">مرتبة تلقائياً حسب نسبة التطابق والسعر المحدّث</span>
+                </div>
+                <div id="advisor-results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- التبويب 2: جميع الأجهزة والأسعار (Browse & Filter)         -->
+        <!-- ========================================================== -->
+        <section id="tab-catalog" class="tab-section hidden animate-fade-in">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-black mb-1">جميع الأجهزة وأسعار السوق</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">تصفح أحدث هواتف 2025 و 2026، أو أضف أجهزة جديدة وعدّل أسعارها من لوحة إدارة السوق</p>
+                </div>
+
+                <div class="flex flex-wrap gap-2.5">
+                    <div class="relative flex-grow sm:w-52">
+                        <i class="ph-bold ph-magnifying-glass absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="catalog-search" oninput="renderCatalog()" placeholder="بحث بالاسم أو المعالج..." class="w-full pr-9 pl-3 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm focus:outline-none focus:border-brand-500">
+                    </div>
+                    <select id="catalog-year-filter" onchange="renderCatalog()" class="px-3 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-bold focus:outline-none focus:border-brand-500">
+                        <option value="all">كل السنوات</option>
+                        <option value="2027">2027 (جديد)</option>
+                        <option value="2026">2026 🔥</option>
+                        <option value="2025">2025</option>
+                    </select>
+                    <select id="catalog-usage-filter" onchange="renderCatalog()" class="px-3 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-bold focus:outline-none focus:border-brand-500">
+                        <option value="all">كل الفئات</option>
+                        <option value="gaming">ألعاب ثقيلة (120FPS)</option>
+                        <option value="camera">تصوير وصناعة محتوى</option>
+                        <option value="everyday">استخدام يومي وبطارية</option>
+                    </select>
+                    <button onclick="openMarketModal('add')" class="px-3.5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow-sm">
+                        <i class="ph-bold ph-plus-circle"></i>
+                        <span>إضافة جهاز</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- التبويب 3: مقارنة بين جهازين (Side-by-Side Comparison)     -->
+        <!-- ========================================================== -->
+        <section id="tab-compare" class="tab-section hidden animate-fade-in">
+            <div class="text-center max-w-2xl mx-auto mb-7">
+                <h2 class="text-2xl sm:text-3xl font-black mb-2">مقارنة ذكية بين جهازين</h2>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">اختر أي جهازين (بما فيها الأجهزة الجديدة التي أضفتها) وشاهد الفروقات والأسعار بالدولار والدينار</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto mb-6">
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <label class="block text-xs font-extrabold text-brand-500 mb-1.5">الجهاز الأول</label>
+                    <select id="compare-select-1" onchange="renderComparison()" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-xs sm:text-sm focus:outline-none focus:border-brand-500"></select>
+                </div>
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <label class="block text-xs font-extrabold text-accent-500 mb-1.5">الجهاز الثاني</label>
+                    <select id="compare-select-2" onchange="renderComparison()" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-xs sm:text-sm focus:outline-none focus:border-accent-500"></select>
+                </div>
+            </div>
+
+            <div id="comparison-container" class="max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xl"></div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- التبويب 4: أشتري هسه لو أنتظر 2027؟ (Timing Guide)        -->
+        <!-- ========================================================== -->
+        <section id="tab-timing" class="tab-section hidden animate-fade-in">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 mb-3">
+                    <i class="ph-fill ph-calendar-check"></i>
+                    دليل السوق العراقي والعربي • ديسمبر 2026
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black mb-3">
+                    أشتري موبايل هسه، لو أنتظر <span class="text-amber-500">أجهزة 2027؟</span>
+                </h2>
+                <p class="text-xs sm:text-base text-slate-600 dark:text-slate-400">
+                    إحنا حالياً بنهاية سنة 2026، وقريباً راح تبدأ الشركات تكشف عن جيل 2027. القرار الصح يعتمد على <strong>ميزانيتك ونوع الجهاز</strong>:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 border-emerald-500/40 shadow-lg">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-emerald-500 text-white mb-4">
+                        <i class="ph-bold ph-check-circle"></i>
+                        القرار: اشترِ الآن ولا تنتظر!
+                    </div>
+                    <h3 class="text-lg font-black mb-2">الفئة الاقتصادية والمتوسطة (أقل من 460$)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                        مثل <strong>Galaxy A57, POCO F8 Pro, Honor X9d, Redmi Note 15 Pro+</strong>؛ الشراء الآن هو القرار الأذكى 100%.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl">
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check text-emerald-500 mt-0.5"></i><span>أجهزة 2026 المتوسطة حصلت فعلياً على بطاريات سيليكون-كربون ضخمة (6000 - 7000mAh).</span></li>
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check text-emerald-500 mt-0.5"></i><span>الموديلات المتوسطة لعام 2027 لن تتوفر في السوق العراقي قبل منتصف 2027 وبأسعار مرتفعة.</span></li>
+                    </ul>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 border-brand-500/40 shadow-lg">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-brand-600 text-white mb-4">
+                        <i class="ph-bold ph-check-circle"></i>
+                        القرار: وقت ممتاز للشراء الآن
+                    </div>
+                    <h3 class="text-lg font-black mb-2">عشاق الآيفون (iPhone 18 Pro Max / 18)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                        سلسلة <strong>iPhone 18</strong> نزلت حديثاً بمعالج <strong>A20 Pro (2nm)</strong> واستقرت أسعارها حالياً بالسوق.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl">
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check text-brand-500 mt-0.5"></i><span>الجيل القادم (iPhone 19) باقيله حوالي 9 أشهر كاملة (سبتمبر 2027).</span></li>
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-check text-brand-500 mt-0.5"></i><span>الانتظار حالياً غير مبرر إذا كنت ناوي على آيفون.</span></li>
+                    </ul>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border-2 border-amber-500/50 shadow-lg">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-amber-500 text-slate-950 mb-4">
+                        <i class="ph-bold ph-hourglass-medium"></i>
+                        القرار: انتظر أسابيع أو استغل الخصم
+                    </div>
+                    <h3 class="text-lg font-black mb-2">فلاكشيب الأندرويد (فوق 800$)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                        أجهزة رائدة 2027 مثل <strong>Samsung Galaxy S27 Ultra</strong> متوقعة في <strong>يناير/فبراير 2027</strong>.
+                    </p>
+                    <ul class="space-y-2 text-xs text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/70 p-4 rounded-2xl">
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-warning text-amber-500 mt-0.5"></i><span><strong>انتظر إذا:</strong> تريد معالج 2nm الجديد ومستعد تدفع سعر الإطلاق المرتفع.</span></li>
+                        <li class="flex items-start gap-2"><i class="ph-fill ph-tag text-emerald-500 mt-0.5"></i><span><strong>اشترِ الآن إذا:</strong> تريد صفقة ذكية، لأن <strong>S26 Ultra و Magic 8 Pro</strong> أسعارهم نازلة ومستقرة.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- أبرز تطورات 2027 -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xl">
+                <h3 class="text-lg sm:text-2xl font-black mb-5 flex items-center gap-2">
+                    <i class="ph-duotone ph-rocket-launch text-brand-500 text-3xl"></i>
+                    <span>شنو الجديد اللي راح يجي بهواتف 2027؟</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                        <i class="ph-duotone ph-cpu text-3xl text-indigo-500 mb-2"></i>
+                        <h4 class="font-bold text-sm mb-1">معالجات 2 نانومتر (2nm)</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">توفير أكبر بالطاقة وأداء أعلى بالألعاب والذكاء الاصطناعي مع حرارة أقل.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                        <i class="ph-duotone ph-battery-full text-3xl text-emerald-500 mb-2"></i>
+                        <h4 class="font-bold text-sm mb-1">بطاريات 7500 - 8000mAh</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">توسع بطاريات السيليكون كربون لتصل إلى 8000mAh في الفئة المتوسطة والرائدة.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                        <i class="ph-duotone ph-brain text-3xl text-cyan-500 mb-2"></i>
+                        <h4 class="font-bold text-sm mb-1">وكلاء ذكاء اصطناعي</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">تنفيذ المهام المعقدة داخل التطبيقات صوتياً بدون الحاجة للإنترنت.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+                        <i class="ph-duotone ph-trend-up text-3xl text-rose-500 mb-2"></i>
+                        <h4 class="font-bold text-sm mb-1">زيادة متوقعة بالسعر</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">ارتفاع تكلفة شرائح 2nm قد يرفع أسعار الهواتف الرائدة بمقدار 50$ إلى 100$.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- التبويب 5: افهم المواصفات ببساطة (Beginner's Guide)        -->
+        <!-- ========================================================== -->
+        <section id="tab-guide" class="tab-section hidden animate-fade-in">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-accent-500/10 text-accent-600 dark:text-accent-400 border border-accent-500/20 mb-3">
+                    <i class="ph-fill ph-lightbulb"></i>
+                    شرح مبسط بدون تعقيد
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black mb-2">افهم مواصفات الموبايل قبل ما تشتري</h2>
+                <p class="text-xs sm:text-base text-slate-600 dark:text-slate-400">
+                    حتى ما تنخدع بأرقام الدعاية، هنا خلاصة كل قطعة بالموبايل وشلون تختار الصح:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-11 h-11 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mb-3">
+                        <i class="ph-duotone ph-cpu text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold mb-2">1. المعالج (Processor) - سرعة الجهاز والألعاب</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+                        المعالج يحدد سرعة الجهاز وتشغيل الألعاب مثل ببجي. ركّز على <strong>اسم المعالج ودقة التصنيع (3nm / 4nm)</strong>:
+                    </p>
+                    <ul class="space-y-2 text-xs bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-2xl">
+                        <li><strong>فلاكشيب وألعاب 120 فريم ثابت:</strong> Snapdragon 8 Elite Gen 5 / 8 Elite أو Apple A20 Pro أو Dimensity 9500.</li>
+                        <li><strong>فئة متوسطة قوية:</strong> Snapdragon 7 Gen 4 / 7s Gen 4 أو Dimensity 8400.</li>
+                        <li><strong>استخدام يومي وتصفح:</strong> Exynos 1580/1680 أو Helio G100 (ممتازة للسوشيال ميديا مو للألعاب الثقيلة).</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-11 h-11 rounded-2xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center mb-3">
+                        <i class="ph-duotone ph-device-mobile text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold mb-2">2. الشاشة والتردد (AMOLED vs LCD & Hz)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+                        الشاشة هي واجهة جهازك الأساسية؛ تأكد من 3 أمور قبل الشراء:
+                    </p>
+                    <ul class="space-y-2 text-xs bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-2xl">
+                        <li><strong>نوع الشاشة:</strong> اختر دائماً <strong>AMOLED أو OLED</strong> لألوان حية وتوفير البطارية، وابتعد عن LCD إذا ميزانيتك فوق 170$.</li>
+                        <li><strong>التردد (120Hz / 144Hz):</strong> يعطيك نعومة فائقة بالتمرير واللعب مقارنة بشاشات 60Hz القديمة.</li>
+                        <li><strong>السطوع (Nits):</strong> ابحث عن 1500 شمعة وفوك حتى تشوف الشاشة بوضوح تحت شمس العراق.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mb-3">
+                        <i class="ph-duotone ph-battery-charging text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold mb-2">3. البطارية وسرعة الشحن (الواط W)</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+                        بفضل تقنية <strong>السيليكون-كربون</strong>، صارت البطاريات بسعة 6000 إلى 7100mAh متوفرة بأجهزة نحيفة وخفيفة:
+                    </p>
+                    <ul class="space-y-2 text-xs bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-2xl">
+                        <li><strong>شحن 45W - 60W:</strong> يشحن البطارية كاملة خلال 50 إلى 65 دقيقة.</li>
+                        <li><strong>شحن 90W - 120W:</strong> يشحن حتى البطاريات العملاقة خلال 25 إلى 38 دقيقة فقط!</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="w-11 h-11 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center mb-3">
+                        <i class="ph-duotone ph-aperture text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold mb-2">4. الكاميرا: لا تنخدع برقم الميجابكسل</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+                        رقم 108MP أو 200MP وحده لا يكفي؛ جودة الصورة الحقيقية تعتمد على:
+                    </p>
+                    <ul class="space-y-2 text-xs bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-2xl">
+                        <li><strong>المثبت البصري (OIS):</strong> ضروري لمنع اهتزاز اليد وتحسين التصوير الليلي والفيديو.</li>
+                        <li><strong>عدسة البيرسكوب / التقريب (Telephoto):</strong> تعطيك زوم حقيقي 3x أو 5x وصور بورتريه احترافية.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================== -->
+    <!-- نافذة تفاصيل الهاتف المنبثقة (Phone Details Modal)         -->
+    <!-- ========================================================== -->
+    <div id="phone-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm animate-fade-in">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-8 relative">
+            <button onclick="closePhoneModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-rose-500 transition-colors">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+            <div id="phone-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- لوحة إدارة السوق والأسعار (Market Admin Modal)            -->
+    <!-- ========================================================== -->
+    <div id="market-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-7 relative">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+                        <i class="ph-fill ph-storefront text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-black">لوحة إدارة السوق والأسعار</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">حدّث الأسعار أو أضف أجهزة جديدة ثم انسخ رابط التحديث لإرساله لجماعتك</p>
+                    </div>
+                </div>
+                <button onclick="closeMarketModal()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-rose-500">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <!-- شريط تحديث سعر الصرف + زر نسخ رابط التحديث الفوري -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-6">
+                <div class="lg:col-span-6 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex flex-col justify-between gap-3">
+                    <label class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
+                        <i class="ph-fill ph-coins text-base"></i>
+                        سعر صرف 100 دولار بالدينار العراقي (ع.د):
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="exchange-rate-input" step="250" min="100000" max="300000" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-950 border border-emerald-500/30 font-black text-sm focus:outline-none focus:border-emerald-500" placeholder="150000">
+                        <button onclick="saveExchangeRate()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shrink-0 transition-all">
+                            تحديث الصرف
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 p-4 rounded-2xl bg-brand-500/10 border border-brand-500/25 flex flex-col justify-between gap-3">
+                    <div class="text-xs font-extrabold text-brand-700 dark:text-brand-300 flex items-center gap-1.5">
+                        <i class="ph-fill ph-share-network text-base"></i>
+                        مشاركة الأسعار والأجهزة الجديدة مع جماعتك بضغطة زر:
+                    </div>
+                    <button onclick="shareUpdatedLink()" class="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-brand-500/25 transition-all">
+                        <i class="ph-bold ph-copy text-base"></i>
+                        <span>نسخ رابط التحديث لإرساله لجماعتك</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- تبويبات لوحة الإدارة الداخلية -->
+            <div class="flex items-center gap-2 mb-5 border-b border-slate-200 dark:border-slate-800 pb-3">
+                <button onclick="switchAdminSubTab('prices')" id="admin-sub-prices" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-500 text-slate-950 transition-all">
+                    تعديل أسعار الأجهزة الحالية
+                </button>
+                <button onclick="switchAdminSubTab('add')" id="admin-sub-add" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all">
+                    + إضافة جهاز جديد للسوق
+                </button>
+            </div>
+
+            <!-- القسم الفرعي 1: تعديل الأسعار -->
+            <div id="admin-panel-prices" class="space-y-3">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <input type="text" id="admin-search-input" oninput="renderAdminPricesList()" placeholder="ابحث عن جهاز لتعديل سعره..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:border-amber-500">
+                    <span class="text-xs text-slate-500">اكتب السعر بالدولار ($) واضغط حفظ</span>
+                </div>
+                <div id="admin-prices-list" class="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl"></div>
+            </div>
+
+            <!-- القسم الفرعي 2: إضافة جهاز جديد -->
+            <form id="admin-panel-add" onsubmit="handleAddNewPhone(event)" class="hidden space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">اسم الجهاز الكامل *</label>
+                        <input type="text" id="new-phone-name" required placeholder="مثلاً: Samsung Galaxy S27 Ultra" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">الشركة *</label>
+                        <select id="new-phone-brand" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold">
+                            <option value="Samsung">سامسونج (Samsung)</option>
+                            <option value="Apple">آيفون (Apple)</option>
+                            <option value="Xiaomi">شاومي / بوكو (Xiaomi/POCO)</option>
+                            <option value="Honor">هونر (Honor)</option>
+                            <option value="Realme">ريلمي (Realme)</option>
+                            <option value="RedMagic">ريد ماجيك (RedMagic)</option>
+                            <option value="Other">أخرى (Infinix / Tecno / Oppo)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">سنة الإصدار *</label>
+                        <select id="new-phone-year" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold">
+                            <option value="2026">2026</option>
+                            <option value="2027">2027</option>
+                            <option value="2025">2025</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">السعر بالدولار ($) *</label>
+                        <input type="number" id="new-phone-price" required min="50" max="5000" placeholder="مثلاً: 450" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">أفضل استخدام للجهاز *</label>
+                        <select id="new-phone-usage" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold">
+                            <option value="gaming">ألعاب ثقيلة (120 فريم)</option>
+                            <option value="everyday">استخدام يومي وبطارية</option>
+                            <option value="camera">تصوير وصناعة محتوى</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">المعالج *</label>
+                        <input type="text" id="new-phone-proc" required placeholder="مثلاً: Snapdragon 8 Elite Gen 6" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">الشاشة والتردد *</label>
+                        <input type="text" id="new-phone-screen" required placeholder="مثلاً: 6.8 بوصة AMOLED 120Hz" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">سعة البطارية *</label>
+                        <input type="text" id="new-phone-battery" required placeholder="مثلاً: 7000 mAh" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">سرعة الشحن *</label>
+                        <input type="text" id="new-phone-charging" required placeholder="مثلاً: 100 واط" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <label class="block text-xs font-bold mb-1">ملخص الكاميرات *</label>
+                        <input type="text" id="new-phone-camera" required placeholder="مثلاً: 200MP رئيسية OIS + 50MP تقريب" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">أهم المميزات (افصل بينها بفاصلة)</label>
+                        <input type="text" id="new-phone-pros" placeholder="بطارية عملاقة, شاشة ساطعة, شاحن بالعلبة" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold mb-1">أبرز العيوب (افصل بينها بفاصلة)</label>
+                        <input type="text" id="new-phone-cons" placeholder="وزن ثقيل نسبياً, لا يدعم ذاكرة خارجية" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-lg shadow-emerald-500/25 transition-all">
+                    حفظ وإضافة الجهاز إلى قاعدة البيانات
+                </button>
+            </form>
+
+            <!-- أدوات النسخ الاحتياطي وإعادة الضبط -->
+            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="exportMarketJSON()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold flex items-center gap-1.5">
+                        <i class="ph-bold ph-download-simple"></i>
+                        تصدير نسخة احتياطية (JSON)
+                    </button>
+                    <label class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold flex items-center gap-1.5 cursor-pointer">
+                        <i class="ph-bold ph-upload-simple"></i>
+                        استيراد ملف
+                        <input type="file" accept=".json" onchange="importMarketJSON(event)" class="hidden">
+                    </label>
+                </div>
+                <button onclick="resetAllMarketData()" class="px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 font-bold flex items-center gap-1">
+                    <i class="ph-bold ph-trash"></i>
+                    استعادة الأسعار الافتراضية
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسالة إشعار عائمة (Toast) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-3.5 rounded-2xl shadow-2xl font-bold text-xs sm:text-sm items-center gap-2.5 border border-brand-500/30">
+        <i class="ph-fill ph-check-circle text-emerald-400 dark:text-emerald-600 text-xl shrink-0"></i>
+        <span id="toast-msg" class="leading-snug">تمت العملية بنجاح</span>
+    </div>
+
+    <!-- التذييل (Footer) -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 py-7 mt-12 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 font-extrabold text-xs sm:text-sm">
+                <i class="ph-fill ph-code text-base"></i>
+                <span>تم التصميم والتطوير بواسطة: كرار حاتم عبد © 2026 - جميع الحقوق محفوظة</span>
+            </div>
+            <p class="font-bold text-slate-700 dark:text-slate-300">مستشار الموبايل الذكي (إصدارات 2025 - 2026 وتوقعات 2027)</p>
+        </div>
+    </footer>
+
+    <!-- ========================================================== -->
+    <!-- المنطق البرمجي، قاعدة البيانات، ومشاركة الرابط المشفر       -->
+    <!-- ========================================================== -->
+    <script>
+        // 1. قاعدة البيانات الأساسية (2025 - 2026)
+        const defaultPhonesDB = [
+            // --- Flagships 2026 ---
+            {
+                id: 's26-ultra',
+                name: 'Samsung Galaxy S26 Ultra',
+                year: 2026,
+                brand: 'Samsung',
+                brandAr: 'سامسونج',
+                price: 1160,
+                badge: 'ملك الأندرويد المتكامل لعام 2026',
+                color: 'from-slate-800 to-indigo-950',
+                icon: 'ph-crown',
+                scores: { processor: 10, battery: 9, charging: 8, screen: 10, camera: 10, durability: 10 },
+                bestFor: ['gaming', 'camera', 'everyday'],
+                specs: {
+                    processor: 'Snapdragon 8 Elite Gen 5 (3nm)',
+                    processorNote: 'أقوى معالج أندرويد في 2026 للألعاب الثقيلة والذكاء الاصطناعي.',
+                    screen: '6.9 بوصة Dynamic AMOLED 2X بتردد 120Hz',
+                    screenNote: 'شاشة مبهرة مضادة للانعكاس مع قلم S-Pen.',
+                    battery: '5000 mAh',
+                    batteryNote: 'صمود ممتاز بفضل كفاءة معالج Gen 5.',
+                    charging: '60 واط سريع',
+                    camera: '200MP رئيسية + 50MP تقريب 5x + 50MP واسعة + 10MP تقريب 3x',
+                    cameraNote: 'تصوير ليلي وزوم احترافي وفيديو 8K فائق الثبات.'
+                },
+                pros: ['أفضل شاشة ضد انعكاس الشمس مع قلم S-Pen', 'تطوير الشحن إلى 60 واط', '7 سنوات تحديثات نظام وأمان'],
+                cons: ['سعره مرتفع', 'سعة البطارية 5000mAh أقل من المنافسين الصينيين']
+            },
+            {
+                id: 'iphone-18-pro-max',
+                name: 'iPhone 18 Pro Max',
+                year: 2026,
+                brand: 'Apple',
+                brandAr: 'آيفون',
+                price: 1240,
+                badge: 'الأقوى لصناع المحتوى وتصوير الفيديو (2026)',
+                color: 'from-amber-700 to-stone-900',
+                icon: 'ph-video-camera',
+                scores: { processor: 10, battery: 10, charging: 7, screen: 10, camera: 10, durability: 9.5 },
+                bestFor: ['camera', 'gaming', 'everyday'],
+                specs: {
+                    processor: 'Apple A20 Pro (2nm)',
+                    processorNote: 'أول معالج بدقة 2 نانومتر في العالم، سرعة وكفاءة خيالية.',
+                    screen: '6.9 بوصة Super Retina XDR OLED 120Hz',
+                    screenNote: 'سطوع فائق مع تصغير حجم الجزيرة التفاعلية.',
+                    battery: '4850 mAh (أطول بطارية بتاريخ الآيفون)',
+                    batteryNote: 'يصمد ليوم ونصف من الاستخدام بفضل معالج 2nm.',
+                    charging: '40 واط سلكي + MagSafe 25W',
+                    camera: 'ثلاث كاميرات Pro بدقة 48MP (رئيسية + واسعة + بيرسكوب 5x)',
+                    cameraNote: 'الأفضل عالمياً في تصوير الفيديو الاحترافي.'
+                },
+                pros: ['معالج A20 Pro بدقة 2 نانومتر', 'أقوى تصوير فيديو وثبات بصري', 'يحافظ على سعره عند البيع'],
+                cons: ['سعر مرتفع جداً', 'الشحن أبطأ من منافسي الأندرويد']
+            },
+            {
+                id: 'honor-magic-8-pro',
+                name: 'Honor Magic 8 Pro',
+                year: 2026,
+                brand: 'Honor',
+                brandAr: 'هونر',
+                price: 950,
+                badge: 'بطارية 7100mAh وكاميرا زوم 200MP (2026)',
+                color: 'from-cyan-600 to-blue-950',
+                icon: 'ph-sparkle',
+                scores: { processor: 10, battery: 10, charging: 10, screen: 9.5, camera: 9.5, durability: 9.5 },
+                bestFor: ['camera', 'gaming', 'everyday'],
+                specs: {
+                    processor: 'Snapdragon 8 Elite Gen 5',
+                    processorNote: 'أقوى أداء متاح في عالم الأندرويد لعام 2026.',
+                    screen: '6.8 بوصة LTPO OLED 120Hz مريحة للعين',
+                    screenNote: 'تعتيم عالي التردد يمنع إجهاد العين تماماً.',
+                    battery: '7100 mAh سيليكون-كربون',
+                    batteryNote: 'أكبر بطارية في هاتف فلاكشيب متكامل، تصمد يومين!',
+                    charging: '100 واط سلكي + 80 واط لاسلكي',
+                    camera: '50MP رئيسية + 200MP بيرسكوب زوم + 50MP واسعة',
+                    cameraNote: 'زوم وبورتريه مذهل مدعوم بالذكاء الاصطناعي.'
+                },
+                pros: ['بطارية عملاقة 7100mAh وشحن 100 واط', 'فتح قفل بالوجه 3D آمن مثل الآيفون', 'كاميرا زوم 200 ميجابكسل'],
+                cons: ['حجم الجهاز كبير نسبياً']
+            },
+            {
+                id: 'xiaomi-17-pro',
+                name: 'Xiaomi 17 Pro',
+                year: 2026,
+                brand: 'Xiaomi',
+                brandAr: 'شاومي',
+                price: 820,
+                badge: 'كاميرات لايكا وحجم مدمج مريح (2026)',
+                color: 'from-zinc-700 to-slate-950',
+                icon: 'ph-aperture',
+                scores: { processor: 10, battery: 9.5, charging: 9.5, screen: 9.5, camera: 9.5, durability: 9 },
+                bestFor: ['camera', 'gaming', 'everyday'],
+                specs: {
+                    processor: 'Snapdragon 8 Elite Gen 5',
+                    processorNote: 'أداء صاروخي لكل التطبيقات والألعاب.',
+                    screen: '6.36 بوصة LTPO AMOLED 120Hz',
+                    screenNote: 'الخيار الأفضل لمن يريد هاتف فلاكشيب بحجم مدمج.',
+                    battery: '6100 mAh سيليكون-كربون',
+                    batteryNote: 'بطارية ضخمة داخل حجم صغير مدمج!',
+                    charging: '90 واط سلكي + 50 واط لاسلكي',
+                    camera: 'ثلاث كاميرات 50MP بعدسات Leica Summilux',
+                    cameraNote: 'ألوان لايكا السينمائية وبورتريه احترافي.'
+                },
+                pros: ['حجم مدمج مريح باليد مع بطارية 6100mAh', 'كاميرات Leica احترافية', 'مقاومة ماء IP68/IP69'],
+                cons: ['الشاشة أصغر لمحبي الشاشات الضخمة']
+            },
+            {
+                id: 'realme-gt-8-pro',
+                name: 'Realme GT 8 Pro',
+                year: 2026,
+                brand: 'Realme',
+                brandAr: 'ريلمي',
+                price: 710,
+                badge: 'مواصفات فلاكشيب 2026 بسعر منافس جداً',
+                color: 'from-orange-500 to-red-900',
+                icon: 'ph-rocket-launch',
+                scores: { processor: 10, battery: 10, charging: 10, screen: 10, camera: 9, durability: 9 },
+                bestFor: ['gaming', 'camera', 'everyday'],
+                specs: {
+                    processor: 'Snapdragon 8 Elite Gen 5',
+                    processorNote: 'أقوى معالج في 2026 بسعر أقل بـ 400$ من المنافسين.',
+                    screen: '6.78 بوصة AMOLED 2K وسطوع 7000 شمعة',
+                    screenNote: 'أعلى سطوع شاشة في السوق مع سلاسة 144Hz.',
+                    battery: '6800 mAh Titan Battery',
+                    batteryNote: 'عمر بطارية استثنائي للألعاب والاستخدام الشاق.',
+                    charging: '120 واط (يفوّل خلال 26 دقيقة)',
+                    camera: '50MP رئيسية + 200MP بيرسكوب تقريب',
+                    cameraNote: 'قفزة كبيرة بكاميرات ريلمي في 2026.'
+                },
+                pros: ['معالج 8 Elite Gen 5 وشاشة 2K 144Hz', 'كاميرا زوم 200MP وبطارية 6800mAh', 'مقاومة ماء IP69'],
+                cons: ['توفر الإكسسوارات أقل من سامسونج']
+            },
+            {
+                id: 'redmagic-11-pro',
+                name: 'RedMagic 11 Pro',
+                year: 2026,
+                brand: 'RedMagic',
+                brandAr: 'ريد ماجيك',
+                price: 690,
+                badge: 'وحش الجيمنج بمروحة تبريد حقيقية (2026)',
+                color: 'from-red-600 to-zinc-950',
+                icon: 'ph-fire',
+                scores: { processor: 10, battery: 10, charging: 9.5, screen: 9.5, camera: 6.5, durability: 7.5 },
+                bestFor: ['gaming'],
+                specs: {
+                    processor: 'Snapdragon 8 Elite Gen 5 + RedCore',
+                    processorNote: 'أقوى أداء ألعاب في العالم مع مروحة تبريد تمنع هبوط الفريمات.',
+                    screen: '6.85 بوصة AMOLED 144Hz كاملة بدون ثقب',
+                    screenNote: 'الكاميرا الأمامية مخفية تحت الشاشة لتجربة لعب كاملة.',
+                    battery: '7050 mAh مع شحن مباشر (Bypass)',
+                    batteryNote: 'البطارية الأكبر للاعبين مع إمكانية اللعب على الشاحن بدون حرارة.',
+                    charging: '80 واط / 100 واط سريع',
+                    camera: '50MP رئيسية مع OIS',
+                    cameraNote: 'جيدة للتصوير العادي لكن السيلفي متوسط.'
+                },
+                pros: ['أقوى جهاز ألعاب مع أزرار كتف (Triggers)', 'شاشة كاملة بدون أي ثقب', 'بطارية 7050mAh ومروحة تبريد'],
+                cons: ['غير مقاوم للماء بسبب فتحات التهوية', 'كاميرا السيلفي متواضعة']
+            },
+
+            // --- Flagships 2025 ---
+            {
+                id: 's25-ultra',
+                name: 'Samsung Galaxy S25 Ultra',
+                year: 2025,
+                brand: 'Samsung',
+                brandAr: 'سامسونج',
+                price: 890,
+                badge: 'صفقة فلاكشيب سامسونج بعد انخفاض سعره',
+                color: 'from-slate-700 to-blue-950',
+                icon: 'ph-star',
+                scores: { processor: 9.5, battery: 8.5, charging: 7.5, screen: 9.5, camera: 9.5, durability: 10 },
+                bestFor: ['camera', 'gaming', 'everyday'],
+                specs: {
+                    processor: 'Snapdragon 8 Elite (3nm)',
+                    processorNote: 'معالج جبار لا يزال يقدم أداءً خارقاً في كل الألعاب والتطبيقات.',
+                    screen: '6.9 بوصة Dynamic AMOLED 2X 120Hz',
+                    screenNote: 'شاشة ممتازة مع قلم S-Pen وحواف دائرية مريحة.',
+                    battery: '5000 mAh',
+                    batteryNote: 'تكفي يوم كامل بالراحة.',
+                    charging: '45 واط',
+                    camera: '200MP رئيسية + 50MP واسعة + 50MP تقريب 5x + 10MP تقريب 3x',
+                    cameraNote: 'كاميرات فلاكشيب ممتازة بكل الظروف.'
+                },
+                pros: ['سعره انخفض بشكل مغري بعد صدور S26 Ultra', 'قلم S-Pen وشاشة ضد الانعكاس', '6 سنوات تحديثات متبقية'],
+                cons: ['شحن 45 واط أبطأ من S26 Ultra والمنافسين']
+            },
+            {
+                id: 'iphone-17-pro-max',
+                name: 'iPhone 17 Pro Max',
+                year: 2025,
+                brand: 'Apple',
+                brandAr: 'آيفون',
+                price: 1030,
+                badge: 'خيار آيفون الرائد بسعر أقل من 18 برو ماكس',
+                color: 'from-stone-700 to-neutral-950',
+                icon: 'ph-camera',
+                scores: { processor: 9.5, battery: 9.5, charging: 7, screen: 9.5, camera: 9.5, durability: 9.5 },
+                bestFor: ['camera', 'gaming', 'everyday'],
+                specs: {
+                    processor: 'Apple A19 Pro (3nm)',
+                    processorNote: 'سريع جداً ومستقر للألعاب والمونتاج.',
+                    screen: '6.9 بوصة Super Retina XDR OLED 120Hz',
+                    screenNote: 'شاشة فائقة الوضوح والسطوع.',
+                    battery: '4685 mAh',
+                    batteryNote: 'عمر بطارية ممتاز ليوم كامل.',
+                    charging: '35 واط سلكي + MagSafe',
+                    camera: 'ثلاث كاميرات 48MP Pro مع تقريب 5x',
+                    cameraNote: 'تصوير فيديو وصور احترافية.'
+                },
+                pros: ['أرخص بـ 200$ تقريباً من iPhone 18 Pro Max مع أداء قريب جداً', 'تصوير فيديو ممتاز'],
+                cons: ['معالج A20 Pro في 18 Pro Max أحدث وأوفر للطاقة']
+            },
+            {
+                id: 'honor-magic-7-pro',
+                name: 'Honor Magic 7 Pro',
+                year: 2025,
+                brand: 'Honor',
+                brandAr: 'هونر',
+                price: 740,
+                badge: 'فلاكشيب 2025 متكامل بسعر ممتاز حالياً',
+                color: 'from-blue-700 to-slate-900',
+                icon: 'ph-sparkle',
+                scores: { processor: 9.5, battery: 9, charging: 10, screen: 9.5, camera: 9.5, durability: 9.5 },
+                bestFor: ['camera', 'gaming', 'everyday'],
+                specs: {
+                    processor: 'Snapdragon 8 Elite',
+                    processorNote: 'أداء فلاكشيب قوي جداً وسريع.',
+                    screen: '6.8 بوصة LTPO OLED 120Hz',
+                    screenNote: 'مريحة جداً للعين وبسطوع عالي.',
+                    battery: '5850 mAh سيليكون-كربون',
+                    batteryNote: 'صمود ممتاز مع شحن صاروخي.',
+                    charging: '100 واط سلكي + 80 واط لاسلكي',
+                    camera: '50MP رئيسية + 200MP تقريب + 50MP واسعة',
+                    cameraNote: 'كاميرات قوية جداً خصوصاً بالبورتريه والزوم.'
+                },
+                pros: ['سعر ممتاز حالياً مقابل المواصفات', 'شحن 100 واط وفتح قفل 3D للوجه'],
+                cons: ['بطارية Magic 8 Pro أكبر (7100mAh)']
+            },
+
+            // --- Upper Mid-range / Flagship Killers (2025 - 2026) ---
+            {
+                id: 'poco-f8-pro',
+                name: 'POCO F8 Pro',
+                year: 2026,
+                brand: 'Xiaomi',
+                brandAr: 'بوكو (شاومي)',
+                price: 445,
+                badge: 'ملك الألعاب والسعر مقابل الأداء في 2026',
+                color: 'from-amber-500 to-yellow-800',
+                icon: 'ph-game-controller',
+                scores: { processor: 9.5, battery: 9.5, charging: 10, screen: 9, camera: 7.5, durability: 8.5 },
+                bestFor: ['gaming'],
+                specs: {
+                    processor: 'Snapdragon 8 Elite',
+                    processorNote: 'معالج فلاكشيب حقيقي بسعر متوسط! يشغل ببجي 120 فريم بأقصى ثبات.',
+                    screen: '6.67 بوصة Flow AMOLED 2K 120Hz',
+                    screenNote: 'شاشة حادة بدقة 2K وسلاسة ممتازة.',
+                    battery: '6210 mAh',
+                    batteryNote: 'تكفي ساعات طويلة من اللعب المتواصل.',
+                    charging: '100 واط (الشاحن بالعلبة)',
+                    camera: '50MP رئيسية مع مثبت بصري OIS',
+                    cameraNote: 'جيدة بالنهار لكن ليست موجهة لمحترفي التصوير.'
+                },
+                pros: ['معالج Snapdragon 8 Elite بسعر تحت 450$', 'بطارية 6210mAh وشحن 100 واط', 'شاشة 2K ومقاومة ماء IP68'],
+                cons: ['الكاميرا الثانوية متواضعة']
+            },
+            {
+                id: 'poco-f7-pro',
+                name: 'POCO F7 Pro',
+                year: 2025,
+                brand: 'Xiaomi',
+                brandAr: 'بوكو (شاومي)',
+                price: 365,
+                badge: 'أفضل هاتف ألعاب اقتصادي بعد انخفاض سعره',
+                color: 'from-yellow-600 to-slate-900',
+                icon: 'ph-lightning',
+                scores: { processor: 9, battery: 9, charging: 9.5, screen: 9, camera: 7, durability: 8.5 },
+                bestFor: ['gaming'],
+                specs: {
+                    processor: 'Snapdragon 8 Gen 3',
+                    processorNote: 'يشغل ببجي 120 فريم بسلاسة وسعره انخفض في 2026.',
+                    screen: '6.67 بوصة Flow AMOLED 2K 120Hz',
+                    screenNote: 'شاشة ممتازة بسطوع عالي.',
+                    battery: '6000 mAh',
+                    batteryNote: 'تصمد يوم كامل من اللعب والاستخدام.',
+                    charging: '90 واط سريع',
+                    camera: '50MP مع مثبت بصري OIS',
+                    cameraNote: 'أداء مقبول للإضاءة الجيدة.'
+                },
+                pros: ['سعره ممتاز حالياً (365$)', 'شاشة 2K وبطارية 6000mAh', 'مقاومة ماء IP68'],
+                cons: ['معالج F8 Pro أحدث وأقوى إذا تسمح ميزانيتك']
+            },
+            {
+                id: 'galaxy-a57',
+                name: 'Samsung Galaxy A57 5G',
+                year: 2026,
+                brand: 'Samsung',
+                brandAr: 'سامسونج',
+                price: 390,
+                badge: 'أفضل هاتف متوازن من سامسونج لعام 2026',
+                color: 'from-blue-600 to-indigo-900',
+                icon: 'ph-shield-check',
+                scores: { processor: 8, battery: 8.5, charging: 8, screen: 9, camera: 8.5, durability: 9 },
+                bestFor: ['everyday', 'camera'],
+                specs: {
+                    processor: 'Exynos 1680 (4nm) بمعالج رسوميات AMD',
+                    processorNote: 'تحسن ملحوظ في الألعاب والاستخدام اليومي.',
+                    screen: '6.7 بوصة Super AMOLED 120Hz',
+                    screenNote: 'ألوان رائعة وسطوع ممتاز تحت الشمس.',
+                    battery: '5000 mAh',
+                    batteryNote: 'تكفي يوم كامل بالراحة.',
+                    charging: '45 واط سريع',
+                    camera: '50MP رئيسية OIS + 12MP واسعة + 32MP سيلفي',
+                    cameraNote: 'ألوان طبيعية وتصوير سيلفي وفيديو 4K ممتاز.'
+                },
+                pros: ['تصميم معدني وزجاجي فخم ومقاومة ماء IP67', '6 سنوات تحديثات من سامسونج', 'واجهة مستقرة وسهلة'],
+                cons: ['لا يوجد شاحن داخل العلبة', 'البطارية 5000mAh أقل من المنافسين']
+            },
+            {
+                id: 'honor-x9d',
+                name: 'Honor Magic 8 Lite (X9d)',
+                year: 2026,
+                brand: 'Honor',
+                brandAr: 'هونر',
+                price: 305,
+                badge: 'بطارية 7000mAh ومقاومة كسر فائقة (2026)',
+                color: 'from-teal-500 to-emerald-900',
+                icon: 'ph-battery-high',
+                scores: { processor: 7, battery: 10, charging: 8.5, screen: 8.5, camera: 7.5, durability: 10 },
+                bestFor: ['everyday'],
+                specs: {
+                    processor: 'Snapdragon 6 Gen 3',
+                    processorNote: 'موفر جداً للطاقة وممتاز للتطبيقات اليومية.',
+                    screen: '6.78 بوصة AMOLED منحنية 120Hz',
+                    screenNote: 'مقاومة فائقة للسقوط والكسر مع سطوع عالي.',
+                    battery: '7000 mAh سيليكون-كربون',
+                    batteryNote: 'تصمد يومين كاملين بدون الحاجة للشاحن!',
+                    charging: '66 واط سريع',
+                    camera: '108MP رئيسية مع مثبت بصري OIS',
+                    cameraNote: 'صور نهارية واضحة وتفاصيل جيدة.'
+                },
+                pros: ['بطارية 7000mAh أسطورية لا تنتهي بسهولة', 'مقاومة استثنائية للصدمات ورذاذ الماء', 'تصميم نحيف وأنيق'],
+                cons: ['ليس الخيار الأول للألعاب الثقيلة جداً']
+            },
+            {
+                id: 'redmi-note-15-pro-plus',
+                name: 'Redmi Note 15 Pro+ 5G',
+                year: 2026,
+                brand: 'Xiaomi',
+                brandAr: 'شاومي (ريدمي)',
+                price: 370,
+                badge: 'الأناقة والشحن الفائق في 2026',
+                color: 'from-purple-600 to-indigo-950',
+                icon: 'ph-sparkle',
+                scores: { processor: 8, battery: 9.5, charging: 10, screen: 9, camera: 8.5, durability: 9 },
+                bestFor: ['everyday', 'camera'],
+                specs: {
+                    processor: 'Snapdragon 7s Gen 4',
+                    processorNote: 'أداء سلس وموفر للطاقة.',
+                    screen: '6.67 بوصة AMOLED 1.5K 120Hz',
+                    screenNote: 'شاشة حادة محمية بزجاج Victus 2.',
+                    battery: '6400 mAh سيليكون-كربون',
+                    batteryNote: 'عمر بطارية طويل جداً.',
+                    charging: '120 واط (الشاحن بالعلبة)',
+                    camera: '200MP رئيسية OIS + عدسة تقريب 2.5x',
+                    cameraNote: 'إضافة عدسة بورتريه جعلت الكاميرا أفضل بكثير في 2026.'
+                },
+                pros: ['مقاومة ماء وغبار IP68 الكاملة', 'بطارية 6400mAh وشحن 120 واط', 'كاميرا 200MP مع عدسة بورتريه'],
+                cons: ['بوكو F8 Pro أقوى منه بالألعاب بفارق سعر بسيط']
+            },
+            {
+                id: 'realme-gt-7',
+                name: 'Realme GT 7',
+                year: 2025,
+                brand: 'Realme',
+                brandAr: 'ريلمي',
+                price: 495,
+                badge: 'بطارية 7000mAh ومعالج قوي جداً (2025)',
+                color: 'from-emerald-600 to-slate-900',
+                icon: 'ph-lightning',
+                scores: { processor: 9, battery: 10, charging: 10, screen: 9, camera: 8, durability: 9 },
+                bestFor: ['gaming', 'everyday'],
+                specs: {
+                    processor: 'Dimensity 9400e / 9300+',
+                    processorNote: 'أداء قوي جداً للألعاب والاستخدام المكثف.',
+                    screen: '6.78 بوصة LTPO AMOLED 120Hz',
+                    screenNote: 'سطوع ممتاز وألوان مشبعة.',
+                    battery: '7000 mAh Titan Battery',
+                    batteryNote: 'صمود استثنائي ليومين.',
+                    charging: '120 واط سريع',
+                    camera: '50MP Sony رئيسية مع OIS',
+                    cameraNote: 'أداء جيد جداً بالإضاءة المختلفة.'
+                },
+                pros: ['بطارية 7000mAh وشحن 120 واط', 'أداء ألعاب ممتاز وسعر مناسب'],
+                cons: ['كاميرا الزوم محدودة مقارنة بـ GT 8 Pro']
+            },
+
+            // --- Budget & Daily Use (2025 - 2026) ---
+            {
+                id: 'poco-x7-pro',
+                name: 'POCO X7 Pro',
+                year: 2025,
+                brand: 'Xiaomi',
+                brandAr: 'بوكو (شاومي)',
+                price: 285,
+                badge: 'أقوى معالج تحت الـ 300$ للألعاب!',
+                color: 'from-amber-600 to-stone-900',
+                icon: 'ph-game-controller',
+                scores: { processor: 9, battery: 9, charging: 9.5, screen: 8.5, camera: 7, durability: 8.5 },
+                bestFor: ['gaming'],
+                specs: {
+                    processor: 'Dimensity 8400 Ultra',
+                    processorNote: 'أقوى معالج في فئة تحت 300 دولار بلا منافس!',
+                    screen: '6.67 بوصة AMOLED 1.5K 120Hz',
+                    screenNote: 'دقة عالية وسطوع ممتاز.',
+                    battery: '6000 mAh',
+                    batteryNote: 'تصمد يوم كامل من اللعب.',
+                    charging: '90 واط (الشاحن بالعلبة)',
+                    camera: '50MP رئيسية مع OIS',
+                    cameraNote: 'مقبولة للتصوير اليومي.'
+                },
+                pros: ['أقوى أداء ألعاب تحت 300$ مع مقاومة ماء IP68', 'بطارية 6000mAh وشحن 90 واط'],
+                cons: ['الكاميرات الثانوية متواضعة']
+            },
+            {
+                id: 'galaxy-a17',
+                name: 'Samsung Galaxy A17',
+                year: 2026,
+                brand: 'Samsung',
+                brandAr: 'سامسونج',
+                price: 175,
+                badge: 'أفضل هاتف اقتصادي للاستخدام اليومي (2026)',
+                color: 'from-emerald-600 to-teal-950',
+                icon: 'ph-wallet',
+                scores: { processor: 6, battery: 8.5, charging: 7, screen: 8.5, camera: 7, durability: 8 },
+                bestFor: ['everyday'],
+                specs: {
+                    processor: 'Exynos 1380 / Helio G100',
+                    processorNote: 'مستقر للتصفح، يوتيوب، واتساب، والدراسة.',
+                    screen: '6.7 بوصة Super AMOLED 90Hz',
+                    screenNote: 'شاشة ممتازة بألوان حقيقية في الفئة الاقتصادية.',
+                    battery: '5000 mAh',
+                    batteryNote: 'تكفي يوم كامل بالراحة.',
+                    charging: '25 واط',
+                    camera: '50MP رئيسية مع مثبت بصري OIS',
+                    cameraNote: 'إضافة OIS حسنت الصور النهارية بشكل واضح.'
+                },
+                pros: ['شاشة Super AMOLED ومثبت بصري OIS بسعر 175$', '6 سنوات تحديثات من سامسونج'],
+                cons: ['غير مخصص للألعاب الثقيلة']
+            },
+            {
+                id: 'redmi-note-15',
+                name: 'Redmi Note 15',
+                year: 2026,
+                brand: 'Xiaomi',
+                brandAr: 'شاومي (ريدمي)',
+                price: 190,
+                badge: 'شاشة 120Hz وبطارية 5500mAh تحت 200$',
+                color: 'from-indigo-600 to-slate-900',
+                icon: 'ph-device-mobile',
+                scores: { processor: 6.5, battery: 9, charging: 8, screen: 8.5, camera: 7, durability: 7.5 },
+                bestFor: ['everyday'],
+                specs: {
+                    processor: 'MediaTek Helio G100 Ultra',
+                    processorNote: 'سلس للتطبيقات اليومية والألعاب الخفيفة.',
+                    screen: '6.67 بوصة AMOLED 120Hz',
+                    screenNote: 'سلاسة 120Hz حقيقية بسعر اقتصادي.',
+                    battery: '5500 mAh',
+                    batteryNote: 'عمر بطارية ممتاز.',
+                    charging: '45 واط (الشاحن بالعلبة)',
+                    camera: '108MP رئيسية',
+                    cameraNote: 'تفاصيل جيدة بالإضاءة النهارية.'
+                },
+                pros: ['سعة 256 جيجا وشاشة AMOLED 120Hz تحت 200$', 'الشاحن السريع مرفق بالعلبة'],
+                cons: ['التصوير الليلي متواضع']
+            },
+            {
+                id: 'honor-x8d',
+                name: 'Honor X8d',
+                year: 2026,
+                brand: 'Honor',
+                brandAr: 'هونر',
+                price: 185,
+                badge: 'نحافة وأناقة مع بطارية 6000mAh (2026)',
+                color: 'from-cyan-700 to-slate-900',
+                icon: 'ph-sparkle',
+                scores: { processor: 6, battery: 9.5, charging: 7.5, screen: 8, camera: 7, durability: 8.5 },
+                bestFor: ['everyday'],
+                specs: {
+                    processor: 'Snapdragon 6s Gen 3',
+                    processorNote: 'مناسب للتصفح والسوشيال ميديا والمكالمات.',
+                    screen: '6.7 بوصة AMOLED 90Hz مريحة للعين',
+                    screenNote: 'سطوع جيد وألوان مريحة.',
+                    battery: '6000 mAh',
+                    batteryNote: 'بطارية ضخمة بسعر اقتصادي.',
+                    charging: '35 واط سريع',
+                    camera: '108MP رئيسية',
+                    cameraNote: 'صور واضحة بالنهار.'
+                },
+                pros: ['بطارية 6000mAh وسعة 256 جيجا بسعر 185$', 'تصميم أنيق ومقاومة للصدمات'],
+                cons: ['غير مناسب للألعاب الثقيلة']
+            }
+        ];
+
+        // 2. حالة التطبيق وإدارة التخزين المحلي + التشفير بالرابط (#market=...)
+        const STORAGE_KEY = 'krar_mobile_advisor_v3';
+
+        let marketState = {
+            exchangeRatePer100: 150000, // افتراضي: 100 دولار = 150,000 دينار عراقي
+            priceOverrides: {},         // { 's26-ultra': 1150, ... }
+            customPhones: []            // أجهزة جديدة مضافة من لوحة الإدارة
+        };
+
+        let uiState = {
+            currency: 'USD',            // 'USD' أو 'IQD'
+            usage: 'all',
+            budget: 'all',
+            priorities: [],
+            year: 'all',
+            brand: 'all',
+            activeTab: 'advisor'
+        };
+
+        // دوال تشفير وفك تشفير UTF-8 الآمنة لـ Base64 في الرابط
+        function encodeMarketPayload(obj) {
+            const jsonStr = JSON.stringify(obj);
+            const bytes = new TextEncoder().encode(jsonStr);
+            let binStr = '';
+            bytes.forEach(b => binStr += String.fromCharCode(b));
+            return btoa(binStr).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function decodeMarketPayload(encoded) {
+            let b64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
+            const binStr = atob(b64);
+            const bytes = new Uint8Array(binStr.length);
+            for (let i = 0; i < binStr.length; i++) {
+                bytes[i] = binStr.charCodeAt(i);
+            }
+            const jsonStr = new TextDecoder().decode(bytes);
+            return JSON.parse(jsonStr);
+        }
+
+        // تحميل البيانات من الرابط (#market=...) أو من LocalStorage
+        function loadMarketState() {
+            // 1. تحميل المخزن محلياً أولاً
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed.exchangeRatePer100) marketState.exchangeRatePer100 = Number(parsed.exchangeRatePer100);
+                    if (parsed.priceOverrides) marketState.priceOverrides = parsed.priceOverrides;
+                    if (Array.isArray(parsed.customPhones)) marketState.customPhones = parsed.customPhones;
+                }
+            } catch (e) {
+                console.warn('Error loading localStorage:', e);
+            }
+
+            // 2. فحص إذا كان الرابط يحتوي على تحديث مشترك #market=...
+            try {
+                const hash = window.location.hash || '';
+                if (hash.startsWith('#market=')) {
+                    const encodedData = hash.slice('#market='.length);
+                    if (encodedData) {
+                        const sharedData = decodeMarketPayload(encodedData);
+                        if (sharedData && typeof sharedData === 'object') {
+                            if (sharedData.r) marketState.exchangeRatePer100 = Number(sharedData.r);
+                            if (sharedData.p && typeof sharedData.p === 'object') {
+                                marketState.priceOverrides = { ...marketState.priceOverrides, ...sharedData.p };
+                            }
+                            if (Array.isArray(sharedData.c)) {
+                                // دمج الأجهزة المخصصة بدون تكرار
+                                const existingIds = new Set(marketState.customPhones.map(x => x.id));
+                                sharedData.c.forEach(phone => {
+                                    if (!existingIds.has(phone.id)) {
+                                        marketState.customPhones.push(phone);
+                                    } else {
+                                        const idx = marketState.customPhones.findIndex(x => x.id === phone.id);
+                                        if (idx > -1) marketState.customPhones[idx] = phone;
+                                    }
+                                });
+                            }
+                            saveMarketState();
+                            const banner = document.getElementById('shared-link-banner');
+                            banner.classList.remove('hidden');
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn('Error parsing shared market hash:', e);
+            }
+        }
+
+        function saveMarketState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(marketState));
+            } catch (e) {
+                console.warn('Error saving localStorage:', e);
+            }
+            updateRateBadge();
+        }
+
+        // الحصول على القائمة الكاملة للهواتف مع الأسعار المحدثة
+        function getAllPhones() {
+            const combined = [...defaultPhonesDB, ...marketState.customPhones];
+            return combined.map(p => {
+                const overridePrice = marketState.priceOverrides[p.id];
+                const finalPrice = (overridePrice !== undefined && !isNaN(overridePrice)) ? Number(overridePrice) : p.price;
+                return { ...p, price: finalPrice };
+            });
+        }
+
+        // تنسيق السعر حسب العملة المختارة (دولار أو دينار عراقي)
+        function formatPrice(usdPrice) {
+            if (uiState.currency === 'USD') {
+                return `$${usdPrice.toLocaleString('en-US')}`;
+            } else {
+                const iqd = Math.round((usdPrice / 100) * marketState.exchangeRatePer100 / 250) * 250;
+                return `${iqd.toLocaleString('en-US')} د.ع`;
+            }
+        }
+
+        function formatSecondaryPrice(usdPrice) {
+            if (uiState.currency === 'USD') {
+                const iqd = Math.round((usdPrice / 100) * marketState.exchangeRatePer100 / 250) * 250;
+                return `≈ ${iqd.toLocaleString('en-US')} د.ع`;
+            } else {
+                return `≈ $${usdPrice.toLocaleString('en-US')}`;
+            }
+        }
+
+        function updateRateBadge() {
+            const badge = document.getElementById('header-rate-badge');
+            if (badge) {
+                badge.textContent = `سعر الصرف: 100$ = ${marketState.exchangeRatePer100.toLocaleString('en-US')} د.ع`;
+            }
+            const input = document.getElementById('exchange-rate-input');
+            if (input) {
+                input.value = marketState.exchangeRatePer100;
+            }
+        }
+
+        // 3. ميزة مشاركة الرابط الفوري مع كل التعديلات (#market=...)
+        function shareUpdatedLink() {
+            const compactPayload = {
+                r: marketState.exchangeRatePer100,
+                p: marketState.priceOverrides,
+                c: marketState.customPhones
+            };
+            const encoded = encodeMarketPayload(compactPayload);
+            window.location.hash = 'market=' + encoded;
+            const shareUrl = window.location.href;
+
+            // نسخ الرابط للحافظة بطريقة موثوقة
+            copyTextToClipboard(shareUrl);
+
+            // محاولة فتح قائمة المشاركة في الموبايل إذا كانت متاحة
+            if (navigator.share) {
+                navigator.share({
+                    title: 'مستشار الموبايل الذكي - كرار حاتم عبد',
+                    text: 'تصفح أحدث أسعار الموبايلات ومواصفاتها المحدثة من كرار حاتم عبد:',
+                    url: shareUrl
+                }).catch(() => {});
+            }
+
+            showToast('تم نسخ رابط التحديث! أرسله لجماعتك على واتساب أو تليجرام وستفتح عندهم أحدث الأسعار والأجهزة المضافة تلقائياً.');
+        }
+
+        function copyTextToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        // 4. تبديل العملة، المظهر، والتبويبات
+        function toggleCurrency() {
+            uiState.currency = uiState.currency === 'USD' ? 'IQD' : 'USD';
+            document.getElementById('currency-label').textContent = uiState.currency === 'USD' ? 'الدولار ($)' : 'الدينار (ع.د)';
+            refreshAllViews();
+            showToast(uiState.currency === 'USD' ? 'تم التحويل إلى الدولار الأمريكي ($)' : 'تم التحويل إلى الدينار العراقي (ع.د)');
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.className = 'ph-fill ph-moon text-lg';
+            } else {
+                html.classList.add('dark');
+                icon.className = 'ph-fill ph-sun text-lg';
+            }
+        }
+
+        function switchTab(tabId) {
+            uiState.activeTab = tabId;
+            document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = 'nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+            });
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = 'nav-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 bg-brand-600 text-white shadow-sm';
+            }
+
+            if (tabId === 'catalog') renderCatalog();
+            if (tabId === 'compare') renderComparison();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function refreshAllViews() {
+            updateAdvisorResults();
+            renderCatalog();
+            initCompareSelects();
+            renderComparison();
+            renderAdminPricesList();
+        }
+
+        // 5. منطق المستشار الذكي (Smart Advisor)
+        function selectUsage(val) {
+            uiState.usage = val;
+            document.querySelectorAll('.usage-btn').forEach(btn => {
+                btn.classList.toggle('border-brand-500', btn.dataset.val === val);
+                btn.classList.toggle('bg-brand-500/10', btn.dataset.val === val);
+                btn.classList.toggle('border-slate-200', btn.dataset.val !== val);
+                btn.classList.toggle('dark:border-slate-800', btn.dataset.val !== val);
+            });
+            updateAdvisorResults();
+        }
+
+        function selectBudget(val) {
+            uiState.budget = val;
+            document.querySelectorAll('.budget-btn').forEach(btn => {
+                btn.classList.toggle('border-brand-500', btn.dataset.val === val);
+                btn.classList.toggle('bg-brand-500/10', btn.dataset.val === val);
+                btn.classList.toggle('border-slate-200', btn.dataset.val !== val);
+                btn.classList.toggle('dark:border-slate-800', btn.dataset.val !== val);
+            });
+            updateAdvisorResults();
+        }
+
+        function selectYear(val) {
+            uiState.year = val;
+            document.querySelectorAll('.year-btn').forEach(btn => {
+                const active = String(btn.dataset.val) === String(val);
+                btn.classList.toggle('border-brand-500', active);
+                btn.classList.toggle('bg-brand-500/10', active);
+                btn.classList.toggle('text-brand-600', active);
+                btn.classList.toggle('dark:text-brand-300', active);
+                btn.classList.toggle('border-slate-200', !active);
+                btn.classList.toggle('dark:border-slate-800', !active);
+            });
+            updateAdvisorResults();
+        }
+
+        function togglePriority(val) {
+            const idx = uiState.priorities.indexOf(val);
+            if (idx > -1) uiState.priorities.splice(idx, 1);
+            else uiState.priorities.push(val);
+
+            document.querySelectorAll('.prio-btn').forEach(btn => {
+                const active = uiState.priorities.includes(btn.dataset.val);
+                btn.classList.toggle('border-brand-500', active);
+                btn.classList.toggle('bg-brand-500/10', active);
+                btn.classList.toggle('text-brand-600', active);
+                btn.classList.toggle('dark:text-brand-300', active);
+                btn.classList.toggle('border-slate-200', !active);
+                btn.classList.toggle('dark:border-slate-800', !active);
+            });
+            updateAdvisorResults();
+        }
+
+        function selectBrand(val) {
+            uiState.brand = val;
+            document.getElementById('advisor-brand-select').value = val;
+            updateAdvisorResults();
+        }
+
+        function resetAdvisor() {
+            uiState.usage = 'all';
+            uiState.budget = 'all';
+            uiState.priorities = [];
+            uiState.year = 'all';
+            uiState.brand = 'all';
+            selectUsage('all');
+            selectBudget('all');
+            selectYear('all');
+            selectBrand('all');
+            document.querySelectorAll('.prio-btn').forEach(btn => {
+                btn.classList.remove('border-brand-500', 'bg-brand-500/10', 'text-brand-600', 'dark:text-brand-300');
+                btn.classList.add('border-slate-200', 'dark:border-slate-800');
+            });
+            updateAdvisorResults();
+            showToast('تمت إعادة ضبط الفلاتر');
+        }
+
+        function updateSmartTimingBanner() {
+            const banner = document.getElementById('smart-timing-banner');
+            let title = '';
+            let desc = '';
+
+            if (uiState.budget === 'economy' || uiState.budget === 'mid') {
+                title = 'نصيحة التوقيت (نهاية 2026): اشترِ الآن ولا تنتظر 2027!';
+                desc = 'في الفئة الاقتصادية والمتوسطة، أجهزة 2026 وصلت لمرحلة نضج ممتازة ببطاريات 6000-7000mAh، وموديلات 2027 المتوسطة لن تتوفر قبل منتصف العام القادم.';
+            } else if (uiState.brand === 'Apple') {
+                title = 'نصيحة التوقيت لعشاق الآيفون: وقت مثالي للشراء الآن!';
+                desc = 'سلسلة iPhone 18 صدرت حديثاً في خريف 2026 بمعالج 2nm، ولن يصدر جيل جديد قبل سبتمبر 2027.';
+            } else if (uiState.budget === 'flagship' || uiState.budget === 'upper_mid') {
+                title = 'نصيحة التوقيت للفئة الرائدة: انتظر أسابيع أو استغل خصومات 2026!';
+                desc = 'أجهزة فلاكشيب أندرويد 2027 (مثل S27 Ultra) متوقعة في يناير/فبراير 2027، بينما أجهزة 2026 الحالية سعرها نازل ومستقر.';
+            } else {
+                title = 'محتار تشتري موبايل هسه لو تنتظر موديلات 2027؟';
+                desc = 'إحنا حالياً في ديسمبر 2026؛ القرار يعتمد على ميزانيتك ونوع الجهاز اللي تريده.';
+            }
+
+            banner.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-500 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="ph-fill ph-hourglass-high text-2xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-xs sm:text-base text-slate-900 dark:text-white mb-0.5">${title}</h4>
+                        <p class="text-[11px] sm:text-sm text-slate-600 dark:text-slate-300">${desc}</p>
+                    </div>
+                </div>
+                <button onclick="switchTab('timing')" class="shrink-0 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs transition-all shadow-sm">
+                    التفاصيل الكاملة لـ 2027
+                </button>
+            `;
+        }
+
+        function calculateMatchScore(phone) {
+            let totalWeight = 0;
+            let earnedPoints = 0;
+
+            if (uiState.usage !== 'all') {
+                totalWeight += 35;
+                if (phone.bestFor && phone.bestFor.includes(uiState.usage)) {
+                    earnedPoints += 35;
+                } else {
+                    if (uiState.usage === 'gaming') earnedPoints += ((phone.scores?.processor || 7) / 10) * 24;
+                    if (uiState.usage === 'camera') earnedPoints += ((phone.scores?.camera || 7) / 10) * 24;
+                    if (uiState.usage === 'everyday') earnedPoints += ((phone.scores?.battery || 7) / 10) * 24;
+                }
+            } else {
+                totalWeight += 20;
+                const avg = Object.values(phone.scores).reduce((a, b) => a + b, 0) / 6;
+                earnedPoints += (avg / 10) * 20;
+            }
+
+            if (uiState.priorities.length > 0) {
+                const prioWeight = 65 / uiState.priorities.length;
+                uiState.priorities.forEach(p => {
+                    totalWeight += prioWeight;
+                    const score = phone.scores[p] || 7;
+                    earnedPoints += (score / 10) * prioWeight;
+                });
+            } else {
+                totalWeight += 30;
+                const avg = Object.values(phone.scores).reduce((a, b) => a + b, 0) / 6;
+                earnedPoints += (avg / 10) * 30;
+            }
+
+            const yearBonus = phone.year >= 2026 ? 2 : 0;
+            return Math.min(99, Math.max(58, Math.round((earnedPoints / totalWeight) * 100) + yearBonus));
+        }
+
+        function updateAdvisorResults() {
+            updateSmartTimingBanner();
+            const allPhones = getAllPhones();
+
+            const filtered = allPhones.filter(phone => {
+                if (uiState.brand !== 'all') {
+                    if (uiState.brand === 'Other') {
+                        if (['Samsung', 'Apple', 'Xiaomi', 'Honor', 'Realme', 'RedMagic'].includes(phone.brand)) return false;
+                    } else if (phone.brand !== uiState.brand) {
+                        return false;
+                    }
+                }
+                if (uiState.year !== 'all' && Number(phone.year) !== Number(uiState.year)) return false;
+                if (uiState.budget !== 'all') {
+                    if (uiState.budget === 'economy' && phone.price >= 250) return false;
+                    if (uiState.budget === 'mid' && (phone.price < 250 || phone.price > 460)) return false;
+                    if (uiState.budget === 'upper_mid' && (phone.price < 460 || phone.price > 780)) return false;
+                    if (uiState.budget === 'flagship' && phone.price <= 780) return false;
+                }
+                return true;
+            });
+
+            const ranked = filtered.map(p => ({ ...p, matchScore: calculateMatchScore(p) }))
+                                   .sort((a, b) => b.matchScore - a.matchScore);
+
+            document.getElementById('results-counter').innerHTML =
+                `لكينا إلك <span class="text-brand-500 font-black">${ranked.length}</span> أجهزة مطابقة لخياراتك`;
+
+            const grid = document.getElementById('advisor-results-grid');
+            if (ranked.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+                        <i class="ph-duotone ph-magnifying-glass text-5xl text-slate-400 mb-3"></i>
+                        <h4 class="text-lg font-bold mb-1">ماكو جهاز يطابق كل هذي الفلاتر سوية</h4>
+                        <p class="text-xs sm:text-sm text-slate-500 mb-4">جرّب تغير الفئة السعرية أو تختار "الكل" بالشركات أو السنة.</p>
+                        <button onclick="resetAdvisor()" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-xs sm:text-sm font-bold">إعادة ضبط الفلاتر</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = ranked.map(p => createPhoneCard(p, true)).join('');
+        }
+
+        // 6. قالب بطاقة الهاتف
+        function createPhoneCard(phone, showMatch = false) {
+            const matchBadge = showMatch ? `
+                <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500 text-white shadow-lg flex items-center gap-1">
+                    <i class="ph-fill ph-check-circle"></i>
+                    <span>تطابق ${phone.matchScore}%</span>
+                </div>
+            ` : '';
+
+            const yearBadgeClass = phone.year >= 2026
+                ? 'bg-amber-400 text-slate-950 font-black'
+                : 'bg-white/25 text-white font-bold';
+
+            const customTag = phone.isCustom
+                ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-400 text-slate-950 text-[10px] font-black">مضاف جديد</span>`
+                : '';
+
+            return `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-500/50 transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-36 bg-gradient-to-br ${phone.color || 'from-brand-600 to-slate-900'} p-4 sm:p-5 flex flex-col justify-between text-white">
+                            ${matchBadge}
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="px-2.5 py-0.5 rounded-lg ${yearBadgeClass} text-[11px]">موديل ${phone.year}</span>
+                                <span class="px-2.5 py-0.5 rounded-lg bg-black/30 backdrop-blur-md text-[11px] font-bold">${phone.brandAr}</span>
+                                ${customTag}
+                            </div>
+                            <div class="flex items-end justify-between gap-2">
+                                <div>
+                                    <p class="text-[11px] text-white/85 font-medium mb-0.5 line-clamp-1">${phone.badge || ''}</p>
+                                    <h4 class="text-base sm:text-xl font-black tracking-tight" dir="ltr">${phone.name}</h4>
+                                </div>
+                                <div class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center shrink-0">
+                                    <i class="ph-duotone ${phone.icon || 'ph-device-mobile'} text-2xl text-white"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 sm:p-5 space-y-3">
+                            <div class="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-slate-800">
+                                <div>
+                                    <span class="text-lg sm:text-xl font-black text-brand-600 dark:text-brand-400">${formatPrice(phone.price)}</span>
+                                    <span class="block text-[11px] text-slate-400 font-semibold">${formatSecondaryPrice(phone.price)}</span>
+                                </div>
+                                <button onclick="quickEditSinglePrice('${phone.id}')" title="تعديل سعر السوق" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-amber-500/20 text-slate-500 hover:text-amber-500 text-[11px] font-bold flex items-center gap-1 transition-all">
+                                    <i class="ph-bold ph-pencil-simple"></i>
+                                    <span>تعديل السعر</span>
+                                </button>
+                            </div>
+
+                            <div class="space-y-2 text-xs">
+                                <div class="flex items-start gap-2">
+                                    <i class="ph-duotone ph-cpu text-lg text-indigo-500 shrink-0 mt-0.5"></i>
+                                    <div>
+                                        <span class="font-bold block text-slate-800 dark:text-slate-200" dir="ltr">${phone.specs.processor}</span>
+                                        <span class="text-[11px] text-slate-500 dark:text-slate-400">${phone.specs.processorNote || ''}</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <i class="ph-duotone ph-battery-charging text-lg text-emerald-500 shrink-0 mt-0.5"></i>
+                                    <div>
+                                        <span class="font-bold text-slate-800 dark:text-slate-200">${phone.specs.battery}</span>
+                                        <span class="text-slate-500 dark:text-slate-400"> • شحن ${phone.specs.charging}</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <i class="ph-duotone ph-device-mobile text-lg text-cyan-500 shrink-0 mt-0.5"></i>
+                                    <span class="text-slate-600 dark:text-slate-300 font-medium">${phone.specs.screen}</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <i class="ph-duotone ph-camera text-lg text-rose-500 shrink-0 mt-0.5"></i>
+                                    <span class="text-slate-600 dark:text-slate-300 font-medium">${phone.specs.camera}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 flex items-center gap-2">
+                        <button onclick="openPhoneModal('${phone.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 shadow-sm">
+                            <i class="ph-bold ph-info"></i>
+                            <span>المميزات والعيوب</span>
+                        </button>
+                        <button onclick="sendToCompare('${phone.id}')" title="أضف للمقارنة" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-accent-500 hover:text-white text-slate-700 dark:text-slate-300 transition-all">
+                            <i class="ph-bold ph-scales text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 7. نافذة تفاصيل الجهاز
+        function openPhoneModal(phoneId) {
+            const phone = getAllPhones().find(p => p.id === phoneId);
+            if (!phone) return;
+
+            const content = document.getElementById('phone-modal-content');
+            content.innerHTML = `
+                <div class="mb-5">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-black bg-amber-500/15 text-amber-600 dark:text-amber-400">موديل ${phone.year}</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand-500/10 text-brand-500">${phone.brandAr}</span>
+                    </div>
+                    <h3 class="text-xl sm:text-3xl font-black mb-1" dir="ltr">${phone.name}</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                        السعر الحالي: <strong class="text-brand-500 text-base">${formatPrice(phone.price)}</strong> (${formatSecondaryPrice(phone.price)})
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl mb-5">
+                    ${renderScoreBar('المعالج والأداء', phone.scores.processor, 'bg-indigo-500')}
+                    ${renderScoreBar('البطارية', phone.scores.battery, 'bg-emerald-500')}
+                    ${renderScoreBar('سرعة الشحن', phone.scores.charging, 'bg-amber-500')}
+                    ${renderScoreBar('الشاشة', phone.scores.screen, 'bg-cyan-500')}
+                    ${renderScoreBar('الكاميرات', phone.scores.camera, 'bg-rose-500')}
+                    ${renderScoreBar('المتانة', phone.scores.durability, 'bg-purple-500')}
+                </div>
+
+                <div class="space-y-2.5 text-xs sm:text-sm mb-5">
+                    <div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <div class="font-bold text-indigo-500 mb-0.5">المعالج: ${phone.specs.processor}</div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400">${phone.specs.processorNote || ''}</p>
+                    </div>
+                    <div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <div class="font-bold text-cyan-500 mb-0.5">الشاشة: ${phone.specs.screen}</div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400">${phone.specs.screenNote || ''}</p>
+                    </div>
+                    <div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <div class="font-bold text-emerald-500 mb-0.5">البطارية والشحن: ${phone.specs.battery} | ${phone.specs.charging}</div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400">${phone.specs.batteryNote || ''}</p>
+                    </div>
+                    <div class="p-3 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <div class="font-bold text-rose-500 mb-0.5">الكاميرات: ${phone.specs.camera}</div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400">${phone.specs.cameraNote || ''}</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div class="bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-2xl">
+                        <h4 class="font-extrabold text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-thumbs-up"></i>
+                            المميزات (نقاط القوة)
+                        </h4>
+                        <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+                            ${(phone.pros || []).map(pro => `<li class="flex items-start gap-1.5"><i class="ph-bold ph-check text-emerald-500 mt-0.5"></i><span>${pro}</span></li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="bg-rose-500/10 border border-rose-500/20 p-4 rounded-2xl">
+                        <h4 class="font-extrabold text-rose-600 dark:text-rose-400 text-xs sm:text-sm mb-2 flex items-center gap-1.5">
+                            <i class="ph-fill ph-warning-circle"></i>
+                            العيوب (نقاط الضعف)
+                        </h4>
+                        <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+                            ${(phone.cons || []).map(con => `<li class="flex items-start gap-1.5"><i class="ph-bold ph-x text-rose-500 mt-0.5"></i><span>${con}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('phone-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePhoneModal() {
+            const modal = document.getElementById('phone-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderScoreBar(label, score, colorClass) {
+            return `
+                <div>
+                    <div class="flex justify-between text-[11px] font-bold mb-1">
+                        <span>${label}</span>
+                        <span>${score}/10</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                        <div class="${colorClass} h-full rounded-full" style="width: ${score * 10}%"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 8. تبويب جميع الأجهزة والأسعار
+        function renderCatalog() {
+            const query = (document.getElementById('catalog-search')?.value || '').toLowerCase().trim();
+            const yearFilter = document.getElementById('catalog-year-filter')?.value || 'all';
+            const usageFilter = document.getElementById('catalog-usage-filter')?.value || 'all';
+
+            const filtered = getAllPhones().filter(phone => {
+                if (yearFilter !== 'all' && Number(phone.year) !== Number(yearFilter)) return false;
+                if (usageFilter !== 'all' && !(phone.bestFor || []).includes(usageFilter)) return false;
+                if (query) {
+                    return phone.name.toLowerCase().includes(query) ||
+                           phone.specs.processor.toLowerCase().includes(query) ||
+                           phone.brandAr.includes(query);
+                }
+                return true;
+            });
+
+            const grid = document.getElementById('catalog-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 text-sm">لا توجد أجهزة مطابقة لبحثك.</div>`;
+                return;
+            }
+            grid.innerHTML = filtered.map(p => createPhoneCard(p, false)).join('');
+        }
+
+        // 9. تبويب المقارنة بين جهازين
+        function initCompareSelects() {
+            const s1 = document.getElementById('compare-select-1');
+            const s2 = document.getElementById('compare-select-2');
+            if (!s1 || !s2) return;
+
+            const prev1 = s1.value;
+            const prev2 = s2.value;
+            const all = getAllPhones();
+            const optionsHTML = all.map(p => `<option value="${p.id}">${p.name} (${p.year}) - ${formatPrice(p.price)}</option>`).join('');
+
+            s1.innerHTML = optionsHTML;
+            s2.innerHTML = optionsHTML;
+
+            s1.value = all.some(p => p.id === prev1) ? prev1 : 'poco-f8-pro';
+            s2.value = all.some(p => p.id === prev2) ? prev2 : 'galaxy-a57';
+        }
+
+        function sendToCompare(phoneId) {
+            const s1 = document.getElementById('compare-select-1');
+            const s2 = document.getElementById('compare-select-2');
+            if (s1.value !== phoneId) {
+                s2.value = s1.value;
+                s1.value = phoneId;
+            }
+            switchTab('compare');
+            showToast('تم نقل الجهاز للمقارنة');
+        }
+
+        function renderComparison() {
+            const s1 = document.getElementById('compare-select-1');
+            const s2 = document.getElementById('compare-select-2');
+            if (!s1 || !s2) return;
+
+            const all = getAllPhones();
+            const p1 = all.find(p => p.id === s1.value);
+            const p2 = all.find(p => p.id === s2.value);
+            if (!p1 || !p2) return;
+
+            const rows = [
+                { label: 'سنة الإصدار', v1: `موديل ${p1.year}`, v2: `موديل ${p2.year}`, win1: p1.year > p2.year, win2: p2.year > p1.year },
+                { label: 'السعر الحالي', v1: `${formatPrice(p1.price)} (${formatSecondaryPrice(p1.price)})`, v2: `${formatPrice(p2.price)} (${formatSecondaryPrice(p2.price)})`, win1: p1.price < p2.price, win2: p2.price < p1.price },
+                { label: 'المعالج والأداء', v1: `${p1.specs.processor} (${p1.scores.processor}/10)`, v2: `${p2.specs.processor} (${p2.scores.processor}/10)`, win1: p1.scores.processor > p2.scores.processor, win2: p2.scores.processor > p1.scores.processor },
+                { label: 'الشاشة', v1: p1.specs.screen, v2: p2.specs.screen, win1: p1.scores.screen > p2.scores.screen, win2: p2.scores.screen > p1.scores.screen },
+                { label: 'البطارية', v1: `${p1.specs.battery} (${p1.scores.battery}/10)`, v2: `${p2.specs.battery} (${p2.scores.battery}/10)`, win1: p1.scores.battery > p2.scores.battery, win2: p2.scores.battery > p1.scores.battery },
+                { label: 'سرعة الشحن', v1: p1.specs.charging, v2: p2.specs.charging, win1: p1.scores.charging > p2.scores.charging, win2: p2.scores.charging > p1.scores.charging },
+                { label: 'الكاميرات', v1: `${p1.specs.camera} (${p1.scores.camera}/10)`, v2: `${p2.specs.camera} (${p2.scores.camera}/10)`, win1: p1.scores.camera > p2.scores.camera, win2: p2.scores.camera > p1.scores.camera }
+            ];
+
+            document.getElementById('comparison-container').innerHTML = `
+                <div class="grid grid-cols-3 bg-slate-100 dark:bg-slate-800/90 p-4 border-b border-slate-200 dark:border-slate-700 text-center items-center">
+                    <div class="text-xs font-bold text-slate-500">المواصفة</div>
+                    <div class="font-black text-xs sm:text-lg text-brand-600 dark:text-brand-400" dir="ltr">${p1.name}</div>
+                    <div class="font-black text-xs sm:text-lg text-accent-600 dark:text-accent-400" dir="ltr">${p2.name}</div>
+                </div>
+                <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                    ${rows.map(r => `
+                        <div class="grid grid-cols-3 p-3.5 text-xs sm:text-sm items-center text-center gap-2">
+                            <div class="font-bold text-slate-600 dark:text-slate-400">${r.label}</div>
+                            <div class="p-2 rounded-xl ${r.win1 ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-extrabold border border-emerald-500/20' : 'font-medium'}">
+                                ${r.v1} ${r.win1 ? '🏆' : ''}
+                            </div>
+                            <div class="p-2 rounded-xl ${r.win2 ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-extrabold border border-emerald-500/20' : 'font-medium'}">
+                                ${r.v2} ${r.win2 ? '🏆' : ''}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // 10. لوحة إدارة السوق والأسعار (Market Admin Modal)
+        function openMarketModal(subTab = 'prices') {
+            document.getElementById('exchange-rate-input').value = marketState.exchangeRatePer100;
+            switchAdminSubTab(subTab);
+            renderAdminPricesList();
+            const modal = document.getElementById('market-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMarketModal() {
+            const modal = document.getElementById('market-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function quickEditSinglePrice(phoneId) {
+            openMarketModal('prices');
+            const phone = getAllPhones().find(p => p.id === phoneId);
+            if (phone) {
+                const searchInput = document.getElementById('admin-search-input');
+                searchInput.value = phone.name;
+                renderAdminPricesList();
+            }
+        }
+
+        function switchAdminSubTab(tab) {
+            const pPrices = document.getElementById('admin-panel-prices');
+            const pAdd = document.getElementById('admin-panel-add');
+            const bPrices = document.getElementById('admin-sub-prices');
+            const bAdd = document.getElementById('admin-sub-add');
+
+            if (tab === 'prices') {
+                pPrices.classList.remove('hidden');
+                pAdd.classList.add('hidden');
+                bPrices.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-500 text-slate-950 transition-all';
+                bAdd.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all';
+            } else {
+                pPrices.classList.add('hidden');
+                pAdd.classList.remove('hidden');
+                bAdd.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 text-white transition-all';
+                bPrices.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all';
+            }
+        }
+
+        function saveExchangeRate() {
+            const val = Number(document.getElementById('exchange-rate-input').value);
+            if (!val || val < 50000) {
+                showToast('يرجى إدخال سعر صرف صحيح (مثلاً 150000)');
+                return;
+            }
+            marketState.exchangeRatePer100 = val;
+            saveMarketState();
+            refreshAllViews();
+            showToast(`تم تحديث سعر الصرف: 100$ = ${val.toLocaleString('en-US')} دينار عراقي`);
+        }
+
+        function renderAdminPricesList() {
+            const q = (document.getElementById('admin-search-input')?.value || '').toLowerCase().trim();
+            const list = getAllPhones().filter(p => !q || p.name.toLowerCase().includes(q) || p.brandAr.includes(q));
+            const container = document.getElementById('admin-prices-list');
+
+            container.innerHTML = list.map(p => `
+                <div class="p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white dark:bg-slate-900/60 hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                    <div>
+                        <div class="font-extrabold text-xs sm:text-sm flex items-center gap-2">
+                            <span dir="ltr">${p.name}</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold">${p.year}</span>
+                            ${p.isCustom ? '<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500 text-[10px] font-bold">مضاف</span>' : ''}
+                        </div>
+                        <div class="text-[11px] text-slate-400">${formatSecondaryPrice(p.price)}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-slate-400">$</span>
+                        <input type="number" id="price-input-${p.id}" value="${p.price}" min="30" max="5000" class="w-24 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-black text-xs sm:text-sm text-center">
+                        <button onclick="updateSinglePhonePrice('${p.id}')" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-all">
+                            حفظ
+                        </button>
+                        ${p.isCustom ? `<button onclick="deleteCustomPhone('${p.id}')" title="حذف الجهاز" class="p-1.5 rounded-xl bg-rose-500/10 text-rose-500 hover:bg-rose-500/20"><i class="ph-bold ph-trash"></i></button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateSinglePhonePrice(phoneId) {
+            const input = document.getElementById(`price-input-${phoneId}`);
+            const newPrice = Number(input.value);
+            if (!newPrice || newPrice <= 0) {
+                showToast('يرجى إدخال سعر صحيح');
+                return;
+            }
+            marketState.priceOverrides[phoneId] = newPrice;
+            saveMarketState();
+            refreshAllViews();
+            showToast(`تم تحديث السعر إلى $${newPrice} بنجاح`);
+        }
+
+        function handleAddNewPhone(e) {
+            e.preventDefault();
+            const brand = document.getElementById('new-phone-brand').value;
+            const brandMap = {
+                Samsung: 'سامسونج', Apple: 'آيفون', Xiaomi: 'شاومي / بوكو',
+                Honor: 'هونر', Realme: 'ريلمي', RedMagic: 'ريد ماجيك', Other: 'شركة حديثة'
+            };
+            const usage = document.getElementById('new-phone-usage').value;
+            const prosRaw = document.getElementById('new-phone-pros').value.trim();
+            const consRaw = document.getElementById('new-phone-cons').value.trim();
+
+            const newPhone = {
+                id: 'custom-' + Date.now(),
+                name: document.getElementById('new-phone-name').value.trim(),
+                year: Number(document.getElementById('new-phone-year').value),
+                brand: brand,
+                brandAr: brandMap[brand] || brand,
+                price: Number(document.getElementById('new-phone-price').value),
+                badge: 'جهاز مضاف حديثاً من السوق',
+                color: 'from-brand-600 to-cyan-900',
+                icon: 'ph-sparkle',
+                isCustom: true,
+                scores: {
+                    processor: usage === 'gaming' ? 9.5 : 8.5,
+                    battery: 9,
+                    charging: 9,
+                    screen: 9,
+                    camera: usage === 'camera' ? 9.5 : 8.5,
+                    durability: 8.5
+                },
+                bestFor: [usage, 'everyday'],
+                specs: {
+                    processor: document.getElementById('new-phone-proc').value.trim(),
+                    processorNote: 'معالج حديث مضاف وفق مواصفات السوق.',
+                    screen: document.getElementById('new-phone-screen').value.trim(),
+                    screenNote: 'شاشة حديثة عالية الوضوح.',
+                    battery: document.getElementById('new-phone-battery').value.trim(),
+                    batteryNote: 'أداء بطارية ممتاز للاستخدام اليومي.',
+                    charging: document.getElementById('new-phone-charging').value.trim(),
+                    camera: document.getElementById('new-phone-camera').value.trim(),
+                    cameraNote: 'كاميرات حديثة بجودة عالية.'
+                },
+                pros: prosRaw ? prosRaw.split(/[،,]/).map(s => s.trim()).filter(Boolean) : ['مواصفات حديثة ومناسبة للسعر'],
+                cons: consRaw ? consRaw.split(/[،,]/).map(s => s.trim()).filter(Boolean) : ['لا توجد عيوب مسجلة حالياً']
+            };
+
+            marketState.customPhones.unshift(newPhone);
+            saveMarketState();
+            e.target.reset();
+            refreshAllViews();
+            switchAdminSubTab('prices');
+            showToast(`تمت إضافة "${newPhone.name}" إلى التطبيق! اضغط "نسخ رابط التحديث" لإرساله لجماعتك.`);
+        }
+
+        function deleteCustomPhone(id) {
+            marketState.customPhones = marketState.customPhones.filter(p => p.id !== id);
+            delete marketState.priceOverrides[id];
+            saveMarketState();
+            refreshAllViews();
+            showToast('تم حذف الجهاز المضاف');
+        }
+
+        function exportMarketJSON() {
+            const dataStr = JSON.stringify(marketState, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'market_update_krar.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('تم تحميل ملف النسخة الاحتياطية');
+        }
+
+        function importMarketJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed.exchangeRatePer100) marketState.exchangeRatePer100 = Number(parsed.exchangeRatePer100);
+                    if (parsed.priceOverrides) marketState.priceOverrides = parsed.priceOverrides;
+                    if (Array.isArray(parsed.customPhones)) marketState.customPhones = parsed.customPhones;
+                    saveMarketState();
+                    refreshAllViews();
+                    showToast('تم استيراد التحديثات بنجاح!');
+                } catch (err) {
+                    showToast('ملف غير صالح');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetAllMarketData() {
+            marketState = {
+                exchangeRatePer100: 150000,
+                priceOverrides: {},
+                customPhones: []
+            };
+            saveMarketState();
+            if (window.location.hash.startsWith('#market=')) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+            refreshAllViews();
+            showToast('تمت استعادة الأسعار والقائمة الافتراضية');
+        }
+
+        // 11. الإشعارات العائمة وتشغيل التطبيق
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 4000);
+        }
+
+        document.getElementById('phone-modal').addEventListener('click', e => {
+            if (e.target === e.currentTarget) closePhoneModal();
+        });
+        document.getElementById('market-modal').addEventListener('click', e => {
+            if (e.target === e.currentTarget) closeMarketModal();
+        });
+
+        window.onload = function() {
+            // إعداد PWA Manifest مدمج بالكامل لتثبيت التطبيق باسم المطور على الشاشة الرئيسية
+            try {
+                const appIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='115' fill='url(%23g)'/%3E%3Crect x='145' y='75' width='222' height='362' rx='36' fill='none' stroke='white' stroke-width='26'/%3E%3Ccircle cx='256' cy='385' r='16' fill='white'/%3E%3Ctext x='256' y='265' font-family='Arial, sans-serif' font-size='135' font-weight='bold' fill='white' text-anchor='middle'%3E%D9%83%3C/text%3E%3C/svg%3E";
+                const manifestData = {
+                    name: "مستشار الموبايل - كرار حاتم عبد",
+                    short_name: "مستشار الموبايل",
+                    description: "دليل اختيار ومقارنة أحدث الهواتف وأسعار السوق - إعداد وتطوير كرار حاتم عبد",
+                    start_url: ".",
+                    display: "standalone",
+                    background_color: "#020617",
+                    theme_color: "#4f46e5",
+                    dir: "rtl",
+                    lang: "ar",
+                    icons: [
+                        { src: appIcon, sizes: "192x192", type: "image/svg+xml" },
+                        { src: appIcon, sizes: "512x512", type: "image/svg+xml" }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = URL.createObjectURL(blob);
+                document.head.appendChild(link);
+            } catch (e) {}
+
+            loadMarketState();
+            updateRateBadge();
+            refreshAllViews();
+        };
+    </script>
+</body>
+</html>
